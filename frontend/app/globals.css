@@ -1,0 +1,189 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+/* ------------------------------------------------------------------
+   Propzar design tokens
+   Wine (brand red from logo) · Gold (premium accent) · Ink · Pearl
+------------------------------------------------------------------- */
+@theme {
+  --color-wine-950: #2a0611;
+  --color-wine-900: #420a1a;
+  --color-wine-800: #5e0f24;
+  --color-wine-700: #7d1430;
+  --color-wine-600: #9e1c3c;
+  --color-wine-500: #be2a4b;
+  --color-wine-300: #e7a4b2;
+  --color-wine-100: #f8e3e7;
+  --color-wine-50: #fdf3f5;
+
+  --color-gold-700: #8c6a2b;
+  --color-gold-600: #a8823a;
+  --color-gold-500: #c9a45c;
+  --color-gold-300: #e6d0a1;
+  --color-gold-100: #f7efdc;
+
+  --color-ink-950: #0f0d0e;
+  --color-ink-900: #19161a;
+  --color-ink-800: #28242a;
+  --color-ink-700: #3c3740;
+  --color-ink-600: #5b5560;
+  --color-ink-500: #7b7580;
+  --color-ink-400: #a29ca6;
+  --color-ink-300: #cfcad1;
+
+  --color-ivory: #fcfbfc;
+  --color-pearl: #f3eff2;
+  --color-stone: #e8e1e6;
+  --color-line: #e6dfe4;
+
+  --font-display: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+
+  --shadow-card: 0 1px 2px rgba(25, 22, 26, 0.04), 0 8px 24px -8px rgba(25, 22, 26, 0.12);
+  --shadow-lift: 0 30px 60px -20px rgba(66, 10, 26, 0.35);
+  --shadow-glass: 0 30px 80px -20px rgba(15, 13, 14, 0.55);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-kenburns: kenburns 9s ease-out forwards;
+  --animate-fade-up: fade-up 0.9s var(--ease-out-soft) both;
+  --animate-progress: progress linear forwards;
+  --animate-marquee: marquee 40s linear infinite;
+
+  @keyframes kenburns {
+    from { transform: scale(1.12); }
+    to { transform: scale(1); }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ivory font-sans text-ink-700 antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+  h1, h2, h3, h4 {
+    color: var(--color-ink-900);
+  }
+  ::selection {
+    background: var(--color-wine-600);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-wine-500);
+    outline-offset: 2px;
+  }
+}
+
+@utility container-x {
+  @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-10;
+}
+
+/* small label above headings */
+@utility eyebrow {
+  @apply inline-flex items-center gap-2.5 rounded-full bg-wine-50 px-3.5 py-1.5 text-[11.5px] font-bold uppercase tracking-[0.16em] text-wine-700 ring-1 ring-wine-100;
+}
+@utility eyebrow-light {
+  @apply bg-white/10 text-gold-300 ring-white/15 backdrop-blur;
+}
+
+/* italic serif accent inside headings */
+@utility accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  @apply text-wine-600;
+}
+@utility accent-light {
+  @apply text-gold-300;
+}
+
+@utility h-display {
+  @apply font-display text-[2.6rem] leading-[1.05] font-bold text-ink-900 sm:text-6xl lg:text-7xl;
+}
+@utility h-section {
+  @apply font-display text-[2rem] leading-[1.12] font-bold text-ink-900 sm:text-[2.6rem] lg:text-[3rem];
+}
+@utility lede {
+  @apply text-[1.05rem] leading-relaxed text-ink-600 sm:text-lg;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-center text-[14px] font-bold tracking-[0.01em] transition-all duration-300 ease-(--ease-out-soft) disabled:cursor-not-allowed disabled:opacity-60;
+}
+@utility btn-primary {
+  @apply btn bg-gradient-to-r from-wine-700 to-wine-600 text-white shadow-[0_10px_30px_-10px_rgba(158,28,60,0.7)] hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-12px_rgba(158,28,60,0.8)];
+}
+@utility btn-gold {
+  @apply btn bg-gradient-to-r from-gold-500 to-gold-300 text-ink-900 shadow-[0_10px_30px_-10px_rgba(201,164,92,0.8)] hover:-translate-y-0.5;
+}
+@utility btn-dark {
+  @apply btn bg-ink-900 text-white hover:bg-ink-950;
+}
+@utility btn-outline {
+  @apply btn border border-ink-300 bg-white text-ink-900 hover:border-ink-900;
+}
+@utility btn-ghost-light {
+  @apply btn border border-white/35 bg-white/5 text-white backdrop-blur hover:bg-white hover:text-wine-800;
+}
+@utility link-arrow {
+  @apply inline-flex items-center gap-2 text-[14px] font-bold text-wine-700 transition-colors hover:text-wine-900;
+}
+
+@utility field {
+  @apply w-full rounded-xl border border-line bg-white px-4 py-3.5 text-[15px] text-ink-900 placeholder:text-ink-400 transition focus:border-wine-500 focus:ring-4 focus:ring-wine-100 focus:outline-none;
+}
+@utility field-label {
+  @apply mb-1.5 block text-[12.5px] font-bold text-ink-700;
+}
+@utility card {
+  @apply rounded-2xl border border-line bg-white shadow-(--shadow-card);
+}
+@utility rule {
+  @apply h-px w-full bg-line;
+}
+@utility prose-propzar {
+  @apply prose prose-lg max-w-none prose-headings:font-display prose-headings:font-bold prose-headings:tracking-tight prose-headings:text-ink-900 prose-p:text-ink-600 prose-a:text-wine-700 prose-a:underline-offset-4 prose-strong:text-ink-900 prose-li:text-ink-600 prose-li:marker:text-wine-600 prose-img:rounded-2xl prose-blockquote:border-gold-500 prose-blockquote:font-serif prose-blockquote:italic prose-blockquote:text-ink-800;
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* subtle pattern for dark panels */
+.dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
