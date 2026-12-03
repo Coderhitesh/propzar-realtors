@@ -4,7 +4,7 @@ import { NextResponse } from 'next/server';
  * Redirect manager (Admin → SEO → Redirects).
  * Active redirects are fetched from the API and cached in memory for 5 minutes.
  */
-const API_URL = (process.env.API_URL || 'http://localhost:5000').replace(/\/$/, '');
+const API_URL = (process.env.API_URL || 'http://localhost:7896').replace(/\/$/, '');
 const TTL = 5 * 60 * 1000;
 
 async function loadRedirects() {

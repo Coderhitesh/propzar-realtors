@@ -24,7 +24,7 @@ cd backend
 cp .env.example .env          # set MONGODB_URI, JWT_ACCESS_SECRET, SEED_ADMIN_*, SMTP_*, REVALIDATE_SECRET
 npm install
 npm run seed                  # super admin + business info + categories + locations + 6 SEO landing pages
-npm run dev                   # http://localhost:5000/api/v1/health
+npm run dev                   # http://localhost:7896/api/v1/health
 
 # Website + admin
 cd ../frontend
