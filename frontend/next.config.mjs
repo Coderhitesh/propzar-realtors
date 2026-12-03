@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 
 // Internal URL used by the Next.js server to reach the Express API (e.g. http://127.0.0.1:5000)
-const API_URL = (process.env.API_URL || 'http://localhost:7896').replace(/\/$/, '');
+const API_URL = (process.env.API_URL || 'https://api.propzaarrealtors.com').replace(/\/$/, '');
 // Public URL where uploaded images are served from (usually the API's public domain)
 const MEDIA_URL = (process.env.NEXT_PUBLIC_MEDIA_URL || API_URL).replace(/\/$/, '');
 
