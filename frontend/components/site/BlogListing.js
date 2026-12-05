@@ -39,7 +39,7 @@ export default async function BlogListing({ page, category, basePath, title, int
           )}
 
           {posts.length === 0 ? (
-            <EmptyState title="Articles coming soon" text="We’re preparing guides on buying property in Sohna and South of Gurugram. Check back shortly." />
+            <EmptyState title="Articles coming soon" text="We’re preparing guides on buying property in Gurugram and Delhi NCR. Check back shortly." />
           ) : (
             <>
               {lead && (

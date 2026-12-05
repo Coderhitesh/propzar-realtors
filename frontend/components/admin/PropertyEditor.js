@@ -26,6 +26,7 @@ const EMPTY = {
   projectName: '',
   developer: '',
   segment: 'residential',
+  projectType: '',
   category: '',
   location: '',
   locality: '',
@@ -167,12 +168,26 @@ export default function PropertyEditor({ id }) {
             <Card title="Listing details">
               <div className="grid gap-5 sm:grid-cols-2">
                 <Field label="Property title" required error={err('title')} className="sm:col-span-2">
-                  <Input {...bind('title')} placeholder="e.g. 3 BHK Apartments in Sector 36, Sohna" />
+                  <Input {...bind('title')} placeholder="e.g. 3 BHK Apartments in Sector 37D, Gurugram" />
                 </Field>
                 <Field label="Project name" error={err('projectName')}><Input {...bind('projectName')} /></Field>
                 <Field label="Developer" error={err('developer')}><Input {...bind('developer')} /></Field>
                 <Field label="Category" required>
                   <Select value={v.segment} onChange={(e) => set('segment', e.target.value)} options={[{ value: 'residential', label: 'Residential' }, { value: 'commercial', label: 'Commercial' }]} />
+                </Field>
+                <Field label="Project category" hint="Decides the Projects menu page this listing appears on">
+                  <Select
+                    placeholder="Not set"
+                    value={v.projectType || ''}
+                    onChange={(e) => set('projectType', e.target.value)}
+                    options={[
+                      { value: 'luxury', label: 'Luxury Projects' },
+                      { value: 'affordable', label: 'Affordable Housing' },
+                      { value: 'plots', label: 'Gated Plots' },
+                      { value: 'builder-floors', label: 'Builder Floors' },
+                      { value: 'commercial', label: 'Commercial Projects' },
+                    ]}
+                  />
                 </Field>
                 <Field label="Property type" error={err('category')}>
                   <Select placeholder="Select type" value={v.category} onChange={(e) => set('category', e.target.value)} options={cats.map((c) => ({ value: c._id, label: c.name }))} />
@@ -289,7 +304,7 @@ export default function PropertyEditor({ id }) {
                     onChange={(x) => set('nearby', x)}
                     addLabel="Add place"
                     fields={[
-                      { key: 'name', label: 'Place', placeholder: 'e.g. Sohna Road' },
+                      { key: 'name', label: 'Place', placeholder: 'e.g. Dwarka Expressway' },
                       { key: 'distance', label: 'Distance', placeholder: 'e.g. 5 min / 2 km' },
                     ]}
                   />

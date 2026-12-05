@@ -72,3 +72,7 @@ export const getTestimonials = cache(async () => (await apiGet('/testimonials', 
 export const getLandingPage = cache(async (slug) => (await apiGet(`/landing-pages/${encodeURIComponent(slug)}`, { tags: ['landing'] }))?.data || null);
 export const getLandingPages = cache(async () => (await apiGet('/landing-pages', { tags: ['landing'] }))?.data || []);
 export const getSitemapData = async () => (await apiGet('/sitemap-data', { tags: ['properties', 'blogs', 'locations', 'landing'] }))?.data || null;
+
+export const getExplore = cache(
+  async () => (await apiGet('/explore', { tags: ['properties', 'locations'] }))?.data || { total: 0, types: {}, matrix: {}, developers: [] }
+);

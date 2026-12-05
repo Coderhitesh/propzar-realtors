@@ -14,7 +14,7 @@ exports.sitemapData = async (_req, res) => {
 
 /** Homepage aggregate – fewer round trips for the most important page */
 exports.home = async (_req, res) => {
-  const fields = 'title slug projectName segment category location locality shortDescription price configurations area images status isLuxury featured';
+  const fields = 'title slug projectName developer segment projectType category location locality shortDescription price configurations area images status isLuxury featured';
   const populate = [
     { path: 'category', select: 'name slug' },
     { path: 'location', select: 'name slug' },

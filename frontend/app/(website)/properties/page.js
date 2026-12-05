@@ -6,7 +6,7 @@ import Pagination from '@/components/site/Pagination';
 import { EnquireButton } from '@/components/site/EnquiryProvider';
 import { PageHero, EmptyState } from '@/components/site/ui';
 
-const KEYS = ['q', 'location', 'type', 'segment', 'minPrice', 'maxPrice', 'status', 'luxury', 'sort', 'view', 'page'];
+const KEYS = ['q', 'location', 'type', 'projectType', 'developer', 'city', 'segment', 'minPrice', 'maxPrice', 'status', 'luxury', 'sort', 'view', 'page'];
 
 const pick = (sp) => {
   const out = {};
@@ -40,7 +40,7 @@ export default async function PropertiesPage({ searchParams }) {
 
   const loc = locations.find((l) => l.slug === params.location);
   const cat = categories.find((c) => c.slug === params.type);
-  const heading = [cat?.name || (params.segment ? `${params.segment[0].toUpperCase()}${params.segment.slice(1)} properties` : 'Properties'), loc ? `in ${loc.name}` : 'in Sohna & South Gurugram'].join(' ');
+  const heading = [cat?.name || (params.segment ? `${params.segment[0].toUpperCase()}${params.segment.slice(1)} properties` : 'Properties'), loc ? `in ${loc.name}` : 'in Gurugram & Delhi NCR'].join(' ');
 
   return (
     <>

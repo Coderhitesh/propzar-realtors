@@ -12,7 +12,7 @@ export default function CategoriesAdmin() {
     <RequirePerm perm="taxonomy">
       <CrudManager
         title="Property types"
-        description="Apartments, plots, villas, shops… used for filtering and the homepage."
+        description="Apartments, plots, floors, shops… used for filtering and the homepage."
         endpoint="/admin/categories"
         itemLabel="property type"
         emptyItem={EMPTY}

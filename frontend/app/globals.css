@@ -116,7 +116,7 @@
   @apply text-wine-600;
 }
 @utility accent-light {
-  @apply text-gold-300;
+  @apply text-wine-600;
 }
 
 @utility h-display {

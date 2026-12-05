@@ -1,10 +1,11 @@
-import { getSettings, getSitemapData } from '@/lib/api';
+import { getSettings, getSitemapData, getExplore } from '@/lib/api';
+import { PROJECT_TYPES, CALCULATORS, GUIDES, projectHref } from '@/lib/site-nav';
 import { mediaUrl } from '@/lib/format';
 
 export const revalidate = 3600;
 
 export default async function sitemap() {
-  const [{ seo }, data] = await Promise.all([getSettings(), getSitemapData()]);
+  const [{ seo }, data, explore] = await Promise.all([getSettings(), getSitemapData(), getExplore()]);
   const base = seo.siteUrl.replace(/\/$/, '');
   const now = new Date();
 
@@ -16,6 +17,15 @@ export default async function sitemap() {
     ['/contact', 0.7, 'monthly'],
     ['/locations', 0.7, 'weekly'],
     ['/blog', 0.7, 'weekly'],
+    ['/developers', 0.6, 'weekly'],
+    ['/awards', 0.3, 'monthly'],
+    ['/director-message', 0.3, 'yearly'],
+    ['/careers', 0.4, 'monthly'],
+    ...GUIDES.map((g) => [g.href, 0.6, 'monthly']),
+    ...CALCULATORS.map((k) => [`/calculators/${k.slug}`, 0.6, 'monthly']),
+    ...PROJECT_TYPES.map((t) => [projectHref(t.key), 0.9, 'daily']),
+    ...PROJECT_TYPES.flatMap((t) => (explore.matrix?.[t.key] || []).map((l) => [projectHref(t.key, l.slug), 0.8, 'weekly'])),
+    ...(explore.developers || []).map((d) => [`/developers/${d.slug}`, 0.5, 'weekly']),
     ['/privacy-policy', 0.2, 'yearly'],
     ['/terms-and-conditions', 0.2, 'yearly'],
   ].map(([path, priority, changeFrequency]) => ({ url: `${base}${path}`, lastModified: now, changeFrequency, priority }));

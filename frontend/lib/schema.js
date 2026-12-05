@@ -29,8 +29,9 @@ export function organizationSchema(site, seo) {
       addressCountry: c.country || 'IN',
     },
     areaServed: [
-      { '@type': 'City', name: 'Sohna' },
-      { '@type': 'Place', name: 'South of Gurugram' },
+      { '@type': 'City', name: 'New Delhi' },
+      { '@type': 'City', name: 'Faridabad' },
+      { '@type': 'City', name: 'Ghaziabad' },
       { '@type': 'City', name: 'Gurugram' },
     ],
     sameAs: sameAs.length ? sameAs : undefined,
@@ -114,7 +115,7 @@ export function propertySchema(p, siteUrl) {
     address: {
       '@type': 'PostalAddress',
       streetAddress: p.address || p.locality,
-      addressLocality: p.location?.name || 'Sohna',
+      addressLocality: p.location?.name || 'Gurugram',
       addressRegion: 'Haryana',
       addressCountry: 'IN',
     },

@@ -14,7 +14,10 @@
     "seed": "node scripts/seed.js",
     "create-admin": "node scripts/create-admin.js",
     "seed:demo": "node scripts/seed-demo.js",
-    "seed:demo:remove": "node scripts/seed-demo.js --remove"
+    "seed:demo:remove": "node scripts/seed-demo.js --remove",
+    "seed:projects": "node scripts/seed-projects.js",
+    "rebrand": "node scripts/rebrand.js",
+    "seed:projects:remove": "node scripts/seed-projects.js --remove"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1181.0",

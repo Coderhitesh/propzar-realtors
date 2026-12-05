@@ -59,6 +59,7 @@ function Content() {
           { key: 'hero', label: 'Homepage' },
           { key: 'about', label: 'About' },
           { key: 'sections', label: 'Why us · Process · Services' },
+          { key: 'company', label: 'Company pages' },
           { key: 'cta', label: 'CTA & footer' },
           { key: 'legal', label: 'Legal pages' },
           { key: 'social', label: 'Social & analytics' },
@@ -149,7 +150,7 @@ function Content() {
         <div className="grid gap-6 lg:grid-cols-2">
           <Card
             title="Hero slider"
-            description="Each slide: a licensed landscape photo (min. 2000px wide) + its own text. The first slide's heading is the page H1 – keep “Sohna” in it for SEO."
+            description="Each slide: a licensed landscape photo (min. 2000px wide) + its own text. The first slide's heading is the page H1 – keep your main keyword (e.g. “Gurugram”) in it for SEO."
             className="lg:col-span-2"
           >
             <HeroSlidesEditor value={v.hero?.slides || []} onChange={(x) => set('hero.slides', x)} />
@@ -225,6 +226,80 @@ function Content() {
                 ))}
                 <Button size="sm" variant="outline" onClick={() => set('services.items', [...(v.services?.items || []), { title: '', summary: '', points: [] }])}>Add service</Button>
               </div>
+            </div>
+          </Card>
+        </div>
+      )}
+
+      {tab === 'company' && (
+        <div className="space-y-6">
+          <Card title="Company registration" description="Only enter numbers that have actually been issued. Shown in the footer and homepage trust block.">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field label="RERA registration no."><Input {...bind('company.reraNumber')} placeholder="e.g. RC/HARERA/GGM/…" /></Field>
+              <Field label="Label" hint="Shown before the number"><Input {...bind('company.reraLabel')} placeholder="HRERA Agent Reg. No." /></Field>
+              <Field label="Registered company name"><Input {...bind('company.registeredName')} /></Field>
+              <Field label="GSTIN"><Input {...bind('company.gstin')} /></Field>
+            </div>
+          </Card>
+          <Card title="Homepage service highlights" description="5 short items below the hero. Leave empty to use the defaults.">
+            <Repeater value={v.highlights} onChange={(x) => set('highlights', x)} max={5} addLabel="Add highlight" fields={[{ key: 'title', label: 'Title' }, { key: 'text', label: 'Text' }]} />
+          </Card>
+          <Card title="What makes us different" description="Homepage dark section. Leave empty to use the defaults.">
+            <Repeater value={v.differentiators} onChange={(x) => set('differentiators', x)} max={8} addLabel="Add point" fields={[{ key: 'title', label: 'Title' }, { key: 'text', label: 'Text' }]} />
+          </Card>
+          <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
+            <Card title="Director’s message">
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Field label="Name"><Input {...bind('director.name')} /></Field>
+                <Field label="Designation"><Input {...bind('director.designation')} placeholder="Founder & Director" /></Field>
+                <Field label="Page heading" className="sm:col-span-2"><Input {...bind('director.heading')} placeholder="Director’s *message*" /></Field>
+                <div className="sm:col-span-2"><RichTextEditor value={v.director?.message || ''} onChange={(h) => set('director.message', h)} minHeight={220} /></div>
+              </div>
+            </Card>
+            <Card title="Director photo"><ImageField value={v.director?.photo} onChange={(x) => set('director.photo', x)} folder="about" aspect="aspect-[4/5]" /></Card>
+          </div>
+          <Card title="Awards & recognition" description="Real awards / certificates only.">
+            <div className="space-y-3">
+              {(v.awards || []).map((a, i) => (
+                <div key={i} className="grid gap-3 rounded-sm border border-line bg-ivory p-3 sm:grid-cols-[160px_1fr]">
+                  <ImageField value={a.image} onChange={(x) => set('awards', v.awards.map((y, j) => (j === i ? { ...y, image: x } : y)))} folder="awards" aspect="aspect-[4/3]" />
+                  <div className="grid content-start gap-3 sm:grid-cols-2">
+                    <Input className="sm:col-span-2" placeholder="Award title" value={a.title || ''} onChange={(e) => set('awards', v.awards.map((y, j) => (j === i ? { ...y, title: e.target.value } : y)))} />
+                    <Input placeholder="Year" value={a.year || ''} onChange={(e) => set('awards', v.awards.map((y, j) => (j === i ? { ...y, year: e.target.value } : y)))} />
+                    <Input placeholder="Issued by" value={a.issuer || ''} onChange={(e) => set('awards', v.awards.map((y, j) => (j === i ? { ...y, issuer: e.target.value } : y)))} />
+                    <div className="text-right sm:col-span-2"><Button size="sm" variant="danger-ghost" onClick={() => set('awards', v.awards.filter((_, j) => j !== i))}>Remove</Button></div>
+                  </div>
+                </div>
+              ))}
+              <Button size="sm" variant="outline" onClick={() => set('awards', [...(v.awards || []), { title: '', year: '', issuer: '' }])}>Add award</Button>
+            </div>
+          </Card>
+          <Card title="Careers">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field label="Intro" className="sm:col-span-2"><Textarea rows={2} {...bind('careers.intro')} /></Field>
+              <Field label="Applications email" hint="Defaults to the contact email"><Input {...bind('careers.email')} /></Field>
+              <div className="sm:col-span-2">
+                <Repeater
+                  value={v.careers?.openings}
+                  onChange={(x) => set('careers.openings', x)}
+                  addLabel="Add opening"
+                  fields={[
+                    { key: 'title', label: 'Job title' },
+                    { key: 'location', label: 'Location' },
+                    { key: 'type', label: 'Type (Full-time…)', span: 'third' },
+                    { key: 'experience', label: 'Experience', span: 'third' },
+                    { key: 'description', label: 'Description', type: 'textarea', span: 'full' },
+                  ]}
+                />
+              </div>
+            </div>
+          </Card>
+          <Card title="About South of Gurgaon" description="Homepage section + /south-of-gurgaon page. Leave stats empty to show live project counts.">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field label="Heading"><Input {...bind('region.heading')} /></Field>
+              <Field label="Intro"><Textarea rows={3} {...bind('region.intro')} /></Field>
+              <div className="sm:col-span-2"><Repeater value={v.region?.stats} onChange={(x) => set('region.stats', x)} max={6} addLabel="Add stat" fields={[{ key: 'value', label: 'Value (e.g. 25+)', span: 'third' }, { key: 'label', label: 'Label' }]} /></div>
+              <div className="sm:col-span-2"><p className="mb-2 text-[13px] font-semibold">Page body (optional – replaces the default text)</p><RichTextEditor value={v.region?.body || ''} onChange={(h) => set('region.body', h)} minHeight={220} /></div>
             </div>
           </Card>
         </div>

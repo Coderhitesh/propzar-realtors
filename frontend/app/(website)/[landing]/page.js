@@ -52,7 +52,7 @@ export default async function LandingPage({ params }) {
       faqs={page.faqs}
       relatedLinks={page.relatedLinks}
       source={`landing:${page.slug}`}
-      locationName={f.location?.name || 'Sohna'}
+      locationName={f.location?.name || 'Gurugram'}
     />
   );
 }

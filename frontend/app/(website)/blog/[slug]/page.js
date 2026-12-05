@@ -96,7 +96,7 @@ export default async function BlogPost({ params }) {
           <aside className="lg:col-span-4">
             <div className="sticky top-[110px] border border-line bg-white p-7">
               <p className="eyebrow">Looking to buy?</p>
-              <p className="mt-3 font-display text-2xl font-bold text-ink-900">Get a shortlist from a Sohna consultant</p>
+              <p className="mt-3 font-display text-2xl font-bold text-ink-900">Get a shortlist from a Propzar consultant</p>
               <div className="mt-6">
                 <EnquiryForm source={`blog:${post.slug}`} compact showBudget={false} />
               </div>

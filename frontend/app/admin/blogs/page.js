@@ -33,7 +33,7 @@ function BlogList() {
 
   return (
     <>
-      <PageHeader title="Blog posts" description="Publish SEO articles about Sohna & South Gurugram real estate." actions={<Link href="/admin/blogs/new"><Button><Plus size={15} /> New post</Button></Link>} />
+      <PageHeader title="Blog posts" description="Publish SEO articles about Gurugram & Delhi NCR real estate." actions={<Link href="/admin/blogs/new"><Button><Plus size={15} /> New post</Button></Link>} />
       <Card bodyClass="">
         <div className="flex flex-wrap gap-2 border-b border-line p-4">
           <Input className="!w-full sm:!w-72" placeholder="Search posts…" value={list.params.q || ''} onChange={(e) => list.setParams({ q: e.target.value })} />

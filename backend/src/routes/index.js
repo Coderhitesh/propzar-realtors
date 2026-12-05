@@ -27,6 +27,7 @@ router.get('/sitemap-data', pub.sitemapData);
 
 router.get('/properties', property.publicList);
 router.get('/properties/facets', property.facets);
+router.get('/explore', property.explore);
 router.get('/properties/:slug', property.publicGet);
 router.get('/properties/:slug/similar', property.similar);
 

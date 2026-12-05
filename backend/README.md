@@ -111,3 +111,32 @@ The seed deliberately creates **no** properties, prices, testimonials, ratings, 
 **Admin (/admin):** dashboard (stats, 30-day enquiry trend, pipeline, activity), properties (CRUD, publish/feature toggles, duplicate, gallery, SEO), enquiries (status pipeline, notes, follow-up date, history, CSV export, call/WhatsApp), blog (Tiptap editor, scheduling), testimonials, property types, locations, landing pages, media library, website content, SEO settings, redirects, admin users with role matrix (superadmin/admin/editor), profile and password.
 
 **Security:** bcrypt (12 rounds), 15-minute JWT access token held in memory, httpOnly SameSite=Strict refresh cookie with rotation and reuse detection, account lockout, role-based access control, zod validation, sanitize-html for rich text, NoSQL-operator scrubbing, Helmet, CORS allow-list, rate limits (global, login, enquiry), a honeypot and time trap for enquiry spam, image re-encoding with sharp (rejects disguised files, strips EXIF), CSV formula-injection guard, timing-safe revalidate secret.
+
+## Market projects import (Projects menu inventory)
+
+`scripts/data/market-projects.txt` holds ~210 developer projects (Luxury, Affordable, Commercial, Gated Plots, Builder Floors) across Gurugram, Sohna and Delhi NCR – project, developer, sector, configurations, sizes, indicative price and status only. No photos, descriptions, RERA numbers or ratings are copied.
+
+```bash
+npm run seed                       # categories / base locations (once)
+npm run seed:projects -- --dry     # validate the data file, no DB
+npm run seed:projects              # import (published) + micro-market locations
+npm run seed:projects -- --draft   # import as unpublished drafts instead
+npm run seed:projects:remove       # delete everything this import created
+```
+
+Re-running only updates the fields the import owns – images, descriptions, SEO and featured flags edited in the admin are kept.
+Prices are indicative: review them (Admin → Properties) before going live, and upload real project photos/brochures.
+
+## Rebrand: Gurugram & Delhi NCR positioning
+
+Copy, hero slider, SEO and keyword landing pages now target Gurugram & Delhi NCR (see `scripts/data/branding.js`).
+For a database seeded earlier with Sohna-focused content:
+
+```bash
+npm run rebrand                 # replaces copy that still mentions Sohna/villas, new hero slides (high-rise & commercial),
+                                # SEO, location order, Sohna landing pages → unpublished, Gurugram ones added,
+                                # removes demo listings and the villa project
+npm run rebrand -- --force      # also overwrite fields you already edited in the admin
+npm run rebrand -- --keep-demo  # keep `seed:demo` properties
+```
+The office address is not changed. Fresh installs get the new positioning automatically from `npm run seed`.

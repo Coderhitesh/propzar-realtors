@@ -1,7 +1,7 @@
 const { Property, PropertyCategory, Location } = require('../models');
 const crudFactory = require('./crudFactory');
 const ApiError = require('../utils/ApiError');
-const { paginate, pageMeta, escapeRegex, isObjectId, qs, uniqueSlug } = require('../utils/helpers');
+const { paginate, pageMeta, escapeRegex, isObjectId, qs, uniqueSlug, slugify } = require('../utils/helpers');
 const { cleanRichText, cleanMapEmbed } = require('../utils/sanitize');
 
 const POPULATE = [
@@ -10,7 +10,7 @@ const POPULATE = [
 ];
 
 const PUBLIC_FIELDS =
-  'title slug projectName developer segment category location locality shortDescription price configurations area images status isLuxury featured updatedAt createdAt';
+  'title slug projectName developer segment projectType category location locality shortDescription price configurations area images status isLuxury featured projectDetails.possession updatedAt createdAt';
 
 /* ----------------------------- shared filter builder ----------------------------- */
 async function resolveRef(Model, value) {
@@ -18,6 +18,13 @@ async function resolveRef(Model, value) {
   if (isObjectId(value)) return value;
   const doc = await Model.findOne({ slug: value }).select('_id').lean();
   return doc ? doc._id : '000000000000000000000000'; // unknown slug → no results
+}
+
+/** developer=godrej-properties → exact developer name (names are free text, slugs are derived) */
+async function resolveDeveloper(value) {
+  if (!value) return null;
+  const names = await Property.distinct('developer', { published: true });
+  return names.find((n) => slugify(n) === value.toLowerCase()) || '__none__';
 }
 
 async function buildPublicFilter(query) {
@@ -36,6 +43,20 @@ async function buildPublicFilter(query) {
   ]);
   if (category) where.category = category;
   if (location) where.location = location;
+
+  const projectType = qs(query.projectType);
+  if (Property.PROJECT_TYPES.includes(projectType)) where.projectType = projectType;
+
+  const developer = await resolveDeveloper(qs(query.developer));
+  if (developer) where.developer = developer;
+
+  // city=New Delhi,Faridabad → every location in those cities
+  const city = qs(query.city);
+  if (city) {
+    const cities = city.split(',').map((c) => c.trim()).filter(Boolean).slice(0, 10);
+    const locs = await Location.find({ city: { $in: cities.map((c) => new RegExp(`^${escapeRegex(c)}$`, 'i')) } }).select('_id').lean();
+    where.location = where.location ? where.location : { $in: locs.map((l) => l._id) };
+  }
 
   const status = qs(query.status);
   if (Property.STATUSES.includes(status)) where.status = status;
@@ -185,6 +206,46 @@ exports.duplicate = async (req, res) => {
   src.createdBy = req.admin._id;
   const doc = await Property.create(src);
   res.status(201).json({ success: true, data: doc, message: 'Property duplicated as draft' });
+};
+
+/**
+ * Aggregate counts for navigation blocks: project type × location ("Best neighbourhoods"),
+ * developer directory and totals. Only published inventory is counted.
+ */
+exports.explore = async (_req, res) => {
+  const [byTypeLoc, byType, developers, total] = await Promise.all([
+    Property.aggregate([
+      { $match: { published: true, projectType: { $ne: '' }, location: { $ne: null } } },
+      { $group: { _id: { t: '$projectType', l: '$location' }, count: { $sum: 1 } } },
+    ]),
+    Property.aggregate([{ $match: { published: true } }, { $group: { _id: '$projectType', count: { $sum: 1 } } }]),
+    Property.aggregate([
+      { $match: { published: true, developer: { $nin: [null, ''] } } },
+      { $group: { _id: '$developer', count: { $sum: 1 }, types: { $addToSet: '$projectType' } } },
+      { $sort: { count: -1, _id: 1 } },
+    ]),
+    Property.countDocuments({ published: true }),
+  ]);
+  const locs = await Location.find({ _id: { $in: byTypeLoc.map((r) => r._id.l) } })
+    .select('name slug city image sortOrder')
+    .lean();
+  const locMap = Object.fromEntries(locs.map((l) => [String(l._id), l]));
+  const matrix = {};
+  for (const r of byTypeLoc) {
+    const l = locMap[String(r._id.l)];
+    if (!l) continue;
+    (matrix[r._id.t] ||= []).push({ name: l.name, slug: l.slug, city: l.city, image: l.image, count: r.count, sortOrder: l.sortOrder });
+  }
+  for (const k of Object.keys(matrix)) matrix[k].sort((a, b) => b.count - a.count || a.sortOrder - b.sortOrder);
+  res.json({
+    success: true,
+    data: {
+      total,
+      types: Object.fromEntries(byType.map((t) => [t._id || 'other', t.count])),
+      matrix,
+      developers: developers.map((d) => ({ name: d._id, slug: slugify(d._id), count: d.count, types: d.types.filter(Boolean) })),
+    },
+  });
 };
 
 exports.buildPublicFilter = buildPublicFilter;

@@ -6,6 +6,10 @@ import { getSettings, getProperty, getSimilarProperties } from '@/lib/api';
 import { buildMetadata } from '@/lib/seo';
 import { propertySchema } from '@/lib/schema';
 import { STATUS_LABELS } from '@/lib/config';
+import { PROJECT_TYPE, projectHref } from '@/lib/site-nav';
+import { EmiCalculator } from '@/components/calculators/Calculators';
+import ProjectArt from '@/components/site/ProjectArt';
+import { slugify } from '@/lib/slug';
 import { areaLabel, mediaUrl, priceLabel, stripHtml, telHref, truncate, whatsappHref } from '@/lib/format';
 import Gallery from '@/components/site/Gallery';
 import EnquiryForm from '@/components/site/EnquiryForm';
@@ -44,11 +48,12 @@ export default async function PropertyPage({ params }) {
 
   const facts = [
     { label: 'Property type', value: p.category?.name },
-    { label: 'Category', value: p.segment === 'commercial' ? 'Commercial' : 'Residential' },
+    { label: 'Category', value: PROJECT_TYPE[p.projectType]?.label || (p.segment === 'commercial' ? 'Commercial' : 'Residential') },
     { label: 'Configuration', value: p.configurations?.join(', ') },
     { label: 'Size', value: area },
     { label: 'Status', value: STATUS_LABELS[p.status] },
-    { label: 'Developer', value: p.developer },
+    { label: 'Developer', value: p.developer && <Link href={`/developers/${slugify(p.developer)}`} className="text-wine-700 hover:underline">{p.developer}</Link> },
+    { label: 'Possession', value: p.projectDetails?.possession },
   ].filter((f) => f.value);
 
   const project = [
@@ -69,8 +74,8 @@ export default async function PropertyPage({ params }) {
           <Breadcrumbs
             siteUrl={seo.siteUrl}
             items={[
-              { label: 'Properties', href: '/properties' },
-              ...(p.location ? [{ label: p.location.name, href: `/properties?location=${p.location.slug}` }] : []),
+              PROJECT_TYPE[p.projectType] ? { label: PROJECT_TYPE[p.projectType].label, href: projectHref(p.projectType) } : { label: 'Properties', href: '/properties' },
+              ...(p.location ? [{ label: p.location.name, href: PROJECT_TYPE[p.projectType] ? projectHref(p.projectType, p.location.slug) : `/properties?location=${p.location.slug}` }] : []),
               { label: p.title },
             ]}
           />
@@ -95,7 +100,13 @@ export default async function PropertyPage({ params }) {
         </div>
 
         <div className="container-x">
-          <Gallery images={p.images || []} title={p.title} />
+          {p.images?.length ? (
+            <Gallery images={p.images} title={p.title} />
+          ) : (
+            <div className="relative aspect-[16/7] min-h-[260px] overflow-hidden rounded-3xl">
+              <ProjectArt p={p} size="lg" />
+            </div>
+          )}
         </div>
       </div>
 
@@ -202,6 +213,13 @@ export default async function PropertyPage({ params }) {
               )}
             </section>
           )}
+          {p.segment === 'residential' && (
+            <section aria-labelledby="emi-h">
+              <h2 id="emi-h" className="font-display text-3xl font-bold text-ink-900">EMI calculator</h2>
+              <p className="mt-2 text-ink-600">Estimate the monthly instalment for this property.</p>
+              <div className="mt-6"><EmiCalculator defaultAmount={Math.round(((p.price?.min || 10000000) * 0.8) / 100000) * 100000} compact /></div>
+            </section>
+          )}
         </div>
 
         {/* Sticky enquiry column */}
@@ -230,7 +248,7 @@ export default async function PropertyPage({ params }) {
               </a>
             )}
             <ul className="space-y-2 border-t border-line pt-5 text-[13px] text-ink-500">
-              <li className="flex items-center gap-2"><Building2 size={14} /> Propzar Realtors · Sector 36, Sohna</li>
+              <li className="flex items-center gap-2"><Building2 size={14} /> Propzar Realtors · Gurugram</li>
               <li className="flex items-center gap-2"><CalendarClock size={14} /> Site visits arranged on request</li>
               <li className="flex items-center gap-2"><Layers size={14} /> Details subject to developer updates</li>
             </ul>

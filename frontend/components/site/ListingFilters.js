@@ -4,10 +4,11 @@ import { useState, useTransition } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { LayoutGrid, List, SlidersHorizontal, X } from 'lucide-react';
 import { BUDGETS, SORT_OPTIONS, STATUS_LABELS } from '@/lib/config';
+import { PROJECT_TYPES } from '@/lib/site-nav';
 import { cx } from '@/lib/format';
 
 /** Sidebar filters + toolbar for /properties. State lives in the URL (shareable, SEO-crawlable). */
-export default function ListingFilters({ params, locations = [], categories = [], total = 0, children }) {
+export default function ListingFilters({ params, locations = [], categories = [], total = 0, lockProjectType = false, locationBase = '', children }) {
   const router = useRouter();
   const pathname = usePathname();
   const [pending, start] = useTransition();
@@ -20,6 +21,8 @@ export default function ListingFilters({ params, locations = [], categories = []
     const sp = new URLSearchParams();
     const next = { ...params, ...patch };
     delete next.page;
+    if (lockProjectType) delete next.projectType;
+    if (locationBase) delete next.location;
     for (const [k, v] of Object.entries(next)) if (v) sp.set(k, v);
     start(() => router.push(`${pathname}${sp.toString() ? `?${sp}` : ''}`, { scroll: false }));
   };
@@ -30,7 +33,7 @@ export default function ListingFilters({ params, locations = [], categories = []
     return push({ minPrice: Number(min) ? min : '', maxPrice: Number(max) ? max : '' });
   };
 
-  const active = ['q', 'location', 'type', 'segment', 'minPrice', 'maxPrice', 'status', 'luxury'].filter((k) => params[k]);
+  const active = ['q', 'location', 'type', 'projectType', 'segment', 'minPrice', 'maxPrice', 'status', 'luxury'].filter((k) => params[k] && !(lockProjectType && k === 'projectType'));
 
   const renderPanel = (pfx) => (
     <div className="space-y-7">
@@ -51,13 +54,29 @@ export default function ListingFilters({ params, locations = [], categories = []
       </Group>
 
       <Group label="Location">
-        <select className="field" value={params.location || ''} onChange={(e) => push({ location: e.target.value })} aria-label="Location">
+        <select className="field" value={params.location || ''} onChange={(e) => {
+            if (!locationBase) return push({ location: e.target.value });
+            const sp = new URLSearchParams(Object.entries(params).filter(([k, v]) => v && !['page', 'projectType', 'location'].includes(k)));
+            const target = `${locationBase}${e.target.value ? `/${e.target.value}` : ''}${sp.toString() ? `?${sp}` : ''}`;
+            return start(() => router.push(target, { scroll: false }));
+          }} aria-label="Location">
           <option value="">All locations</option>
           {locations.map((l) => (
             <option key={l._id} value={l.slug}>{l.name}{l.count ? ` (${l.count})` : ''}</option>
           ))}
         </select>
       </Group>
+
+      {!lockProjectType && (
+        <Group label="Project category">
+          <select className="field" value={params.projectType || ''} onChange={(e) => push({ projectType: e.target.value })} aria-label="Project category">
+            <option value="">All projects</option>
+            {PROJECT_TYPES.map((t) => (
+              <option key={t.key} value={t.key}>{t.label}</option>
+            ))}
+          </select>
+        </Group>
+      )}
 
       <Group label="Property type">
         <select className="field" value={params.type || ''} onChange={(e) => push({ type: e.target.value })} aria-label="Property type">

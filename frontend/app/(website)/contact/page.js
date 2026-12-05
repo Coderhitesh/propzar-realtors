@@ -46,7 +46,7 @@ export default async function ContactPage() {
       <PageHero
         eyebrow="Contact"
         title="Let’s talk property"
-        intro="Call, WhatsApp or send us your requirement. Visits to our Sohna office are by appointment."
+        intro="Call, WhatsApp or send us your requirement. Office visits are by appointment."
         crumbs={[{ label: 'Contact Us' }]}
         siteUrl={seo.siteUrl}
       />

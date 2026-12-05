@@ -39,9 +39,9 @@ export const FALLBACK_SITE = {
 
 export const FALLBACK_SEO = {
   siteUrl: SITE_URL,
-  siteTitle: 'Propzar Realtors – Property Dealers in Sohna, Gurugram',
+  siteTitle: 'Propzar Realtors – Real Estate Consultants in Gurugram',
   titleTemplate: '%s | Propzar Realtors',
-  defaultDescription: 'Property dealers and real estate consultants in Sohna, Gurugram.',
+  defaultDescription: 'Real estate consultants in Gurugram & Delhi NCR – luxury, affordable, commercial and plotted projects.',
   robots: { index: true, follow: true, disallow: ['/admin', '/api'] },
   pages: {},
 };

@@ -56,7 +56,7 @@ export function PageHero({ eyebrow, title, intro, crumbs, siteUrl, children, ima
         )}
         <div className="absolute inset-0 bg-gradient-to-br from-wine-950/95 via-wine-900/80 to-ink-950/70" />
         <div className="absolute -right-40 -top-40 h-[480px] w-[480px] rounded-full bg-wine-600/30 blur-3xl" />
-        <div className="absolute -bottom-40 left-1/3 h-[360px] w-[360px] rounded-full bg-gold-500/15 blur-3xl" />
+        <div className="absolute -bottom-40 left-1/3 h-[360px] w-[360px] rounded-full bg-wine-600/15 blur-3xl" />
       </div>
       <div className="container-x relative pb-16 pt-10 sm:pb-20 sm:pt-14">
         {crumbs && <Breadcrumbs items={crumbs} siteUrl={siteUrl} light />}

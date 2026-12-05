@@ -71,7 +71,7 @@ export default function LandingEditor({ id }) {
         <div className="space-y-6">
           <Card title="Page content">
             <div className="grid gap-5 sm:grid-cols-2">
-              <Field label="URL" required error={errors.slug} hint="e.g. plots-in-sohna">
+              <Field label="URL" required error={errors.slug} hint="e.g. plots-in-gurgaon">
                 <div className="flex items-center rounded-sm border border-line bg-pearl pl-3 text-[13px] text-ink-500">/<Input className="!rounded-none !border-0 !border-l" {...bind('slug')} /></div>
               </Field>
               <Field label="Eyebrow" hint="Small label above the heading"><Input {...bind('eyebrow')} /></Field>

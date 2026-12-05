@@ -74,7 +74,7 @@ export default function BlogEditor({ id }) {
           <Card>
             <div className="space-y-5">
               <Field label="Title" required error={errors.title} counter={<CharCount value={v.title} max={180} />}>
-                <Input className="!text-lg" {...bind('title')} placeholder="e.g. A buyer’s guide to property in Sohna" />
+                <Input className="!text-lg" {...bind('title')} placeholder="e.g. A buyer’s guide to Dwarka Expressway" />
               </Field>
               <Field label="Excerpt" hint="Short summary for cards and search results" counter={<CharCount value={v.excerpt} max={400} />}>
                 <Textarea rows={2} {...bind('excerpt')} maxLength={400} />

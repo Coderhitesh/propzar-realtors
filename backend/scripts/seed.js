@@ -15,6 +15,8 @@ require('dotenv').config();
 const mongoose = require('mongoose');
 const env = require('../src/config/env');
 const { Admin, PropertyCategory, Location, BlogCategory, WebsiteSettings, SEOSettings, LandingPage } = require('../src/models');
+const { LANDING_PAGES } = require('./data/branding');
+const { applyBranding } = require('./rebrand');
 
 const upsert = (Model, filter, doc) => Model.updateOne(filter, { $setOnInsert: doc }, { upsert: true });
 
@@ -84,7 +86,7 @@ async function run() {
   /* ---------------- blog categories ---------------- */
   const blogCats = [
     { name: 'Buyer Guides', slug: 'buyer-guides', description: 'Step-by-step help for first-time and experienced property buyers.' },
-    { name: 'Sohna Market', slug: 'sohna-market', description: 'Neighbourhood insights and updates from Sohna and South Gurugram.' },
+    { name: 'Gurugram Market', slug: 'gurugram-market', description: 'Market updates and neighbourhood insights from Gurugram and Delhi NCR.' },
     { name: 'Commercial Property', slug: 'commercial-property', description: 'Guides for shops, offices and commercial investments.' },
     { name: 'Home Loans & Documentation', slug: 'home-loans-documentation', description: 'Understanding loans, paperwork and the buying process.' },
   ];
@@ -239,118 +241,13 @@ async function run() {
   } else console.log('• SEO settings already exist');
 
   /* ---------------- landing pages ---------------- */
-  const [sohna, southGgn] = await Promise.all([Location.findOne({ slug: 'sohna' }), Location.findOne({ slug: 'south-of-gurugram' })]);
-  const plots = await PropertyCategory.findOne({ slug: 'plots' });
-
-  const landing = [
-    {
-      slug: 'property-dealers-in-sohna',
-      eyebrow: 'Sohna, Gurugram',
-      heading: 'Property Dealers in Sohna',
-      intro:
-        'Searching for a property dealer in Sohna you can talk to openly? Propzar Realtors is a Sohna-based real estate consultancy with an office in Sector 36, helping buyers and investors since 2022.',
-      content:
-        '<h2>A local property consultant, not just a listing</h2><p>Choosing a property dealer is really choosing who you trust with one of your biggest decisions. Our approach is simple: understand your requirement properly, share options that genuinely fit, and be clear about what each project offers.</p><h2>What we help with</h2><ul><li>Apartments, independent floors and villas in Sohna</li><li>Residential and commercial plots</li><li>Shops, SCO units and office spaces</li><li>Site visits planned around your schedule</li></ul><h2>Visit our office</h2><p>Meet us at LGF-11B, Signum Plaza-2, Signature Global Park 2&amp;3, Sector-36 Sohna. Call ahead on +91 7027995005 so a consultant is available for you.</p>',
-      highlights: [
-        { title: 'Based in Sohna', text: 'Our office is in Sector 36, Sohna.' },
-        { title: 'Since 2022', text: 'A focused local consultancy.' },
-        { title: 'Residential & commercial', text: 'One team for both.' },
-      ],
-      faqs: [
-        { question: 'Why work with a local property dealer in Sohna?', answer: 'A local consultant can help you compare projects, sectors and connectivity in context, and can arrange site visits easily.' },
-        { question: 'Do you charge buyers for consultation?', answer: 'Please speak with our team about the specific property — we explain any applicable charges clearly before you proceed.' },
-        { question: 'How do I start?', answer: 'Call +91 7027995005, send a WhatsApp message or fill the enquiry form. Share your budget and preferred property type and we’ll take it from there.' },
-      ],
-      filter: { segment: '', location: sohna?._id },
-      relatedLinks: [
-        { label: 'Residential properties in Sohna', href: '/residential-properties-in-sohna' },
-        { label: 'Commercial properties in Sohna', href: '/commercial-properties-in-sohna' },
-        { label: 'Plots in Sohna', href: '/plots-in-sohna' },
-      ],
-      seo: {
-        title: 'Property Dealers in Sohna – Propzar Realtors',
-        description: 'Propzar Realtors – property dealers in Sohna, Gurugram since 2022. Residential & commercial properties, site visits and buying support. Call +91 7027995005.',
-      },
-    },
-    {
-      slug: 'properties-in-sohna',
-      eyebrow: 'Listings',
-      heading: 'Properties in Sohna',
-      intro: 'Explore current residential and commercial properties in Sohna — from apartments in gated communities to plots and retail spaces.',
-      content:
-        '<h2>Living and investing in Sohna</h2><p>Sohna sits at the foothills of the Aravallis, south of Gurugram city. Over recent years it has seen a steady mix of group housing, independent floors and plotted developments alongside neighbourhood commercial projects.</p><h2>Finding the right fit</h2><p>Every listing below can be discussed in detail with our consultants — floor plans, payment plans and site visit timings. If you don’t see exactly what you need, tell us your requirement and we’ll search for you.</p>',
-      highlights: [
-        { title: 'Apartments & floors', text: 'Homes for families and first-time buyers.' },
-        { title: 'Plots', text: 'For those who prefer to build.' },
-        { title: 'Commercial', text: 'Shops, SCOs and offices.' },
-      ],
-      faqs: [
-        { question: 'Are the prices shown final?', answer: 'Prices shown are indicative as shared by the developer or owner and may change. Always confirm the latest price with us before deciding.' },
-        { question: 'Can I see a property before deciding?', answer: 'Yes, we arrange site visits to the properties you shortlist.' },
-      ],
-      filter: { segment: '', location: sohna?._id },
-      seo: { title: 'Properties in Sohna for Sale', description: 'Browse properties for sale in Sohna, Gurugram – apartments, floors, plots and commercial spaces. Enquire with Propzar Realtors for details and site visits.' },
-    },
-    {
-      slug: 'residential-properties-in-sohna',
-      eyebrow: 'Residential',
-      heading: 'Residential Properties in Sohna',
-      intro: 'Apartments, independent floors, villas and residential plots in Sohna — curated for families, first-time buyers and upgraders.',
-      content:
-        '<h2>Choosing a home in Sohna</h2><p>Start with how you’ll live: daily commute, schools and healthcare nearby, the size of home you need now and in five years. We help you weigh these against budget and possession timelines.</p><h2>Questions worth asking</h2><ul><li>What is the expected possession date?</li><li>What does the payment plan look like?</li><li>Is the project RERA registered? (Always verify on the HRERA website.)</li></ul>',
-      faqs: [
-        { question: 'Which residential property types do you deal in?', answer: 'Apartments, independent/builder floors, villas and residential plots in Sohna and South of Gurugram.' },
-        { question: 'Can you help first-time buyers?', answer: 'Yes. We walk first-time buyers through each step and help you understand documents and payment plans.' },
-      ],
-      filter: { segment: 'residential', location: sohna?._id },
-      seo: { title: 'Residential Properties in Sohna – Apartments, Floors & Villas', description: 'Find residential properties in Sohna: apartments, independent floors, villas and plots. Personalised shortlists and site visits by Propzar Realtors.' },
-    },
-    {
-      slug: 'commercial-properties-in-sohna',
-      eyebrow: 'Commercial',
-      heading: 'Commercial Properties in Sohna',
-      intro: 'Shops, SCO units, office spaces and commercial plots in Sohna for business owners and investors.',
-      content:
-        '<h2>Commercial property, chosen for its use</h2><p>The right commercial unit depends on what it needs to do — footfall for retail, visibility for a showroom, or a quiet workspace for an office. We help you match location, frontage and size to the purpose.</p><h2>Before you commit</h2><p>Review the developer’s approvals, expected handover, maintenance charges and permitted use. We help you gather the information needed to compare fairly.</p>',
-      faqs: [
-        { question: 'Do you deal in SCO plots in Sohna?', answer: 'Where SCO inventory is available we include it in our listings. Contact us for the current options.' },
-        { question: 'Do you offer guaranteed rental returns?', answer: 'No. We don’t promise returns. Some developers may offer schemes — we help you understand their terms clearly.' },
-      ],
-      filter: { segment: 'commercial', location: sohna?._id },
-      seo: { title: 'Commercial Properties in Sohna – Shops, SCO & Offices', description: 'Explore commercial properties in Sohna: shops, SCO units, office spaces and commercial plots. Talk to Propzar Realtors for options and site visits.' },
-    },
-    {
-      slug: 'plots-in-sohna',
-      eyebrow: 'Plots',
-      heading: 'Plots in Sohna',
-      intro: 'Residential and commercial plots in Sohna for buyers who want the freedom to build on their own terms.',
-      content:
-        '<h2>Why buyers look at plots</h2><p>Plots offer flexibility on design and timeline. In plotted developments, also look at the layout plan, road widths, provision for utilities and the developer’s track record.</p><h2>Due diligence checklist</h2><ul><li>Title and ownership documents</li><li>Licence / approvals for the colony</li><li>RERA registration where applicable</li><li>Development status of roads, water and power</li></ul><p>We help you gather these details from the developer for each option you shortlist.</p>',
-      faqs: [
-        { question: 'Are plots in Sohna residential or commercial?', answer: 'Both are available depending on the project. Filter our listings or tell us which you need.' },
-        { question: 'Can I build immediately after buying a plot?', answer: 'This depends on the colony’s development status and approvals. We help you check this for each option.' },
-      ],
-      filter: { segment: '', location: sohna?._id, category: plots?._id },
-      seo: { title: 'Plots in Sohna – Residential & Commercial Plots', description: 'Looking for plots in Sohna? Explore residential and commercial plots with Propzar Realtors. Get layout details, approvals info and site visits.' },
-    },
-    {
-      slug: 'properties-in-south-gurgaon',
-      eyebrow: 'South of Gurugram',
-      heading: 'Properties in South Gurgaon',
-      intro: 'Residential and commercial properties across the South of Gurugram corridor, from the Sohna Road belt to the newer sectors near Sohna.',
-      content:
-        '<h2>Understanding South of Gurugram</h2><p>South of Gurugram broadly refers to the sectors between Gurugram city and Sohna. It combines established stretches along Sohna Road with newer sectors that have seen fresh residential and commercial launches.</p><h2>How we help</h2><p>We compare options across sectors so you can see the trade-offs between connectivity, price and possession timelines.</p>',
-      faqs: [
-        { question: 'What is the difference between Sohna Road and Sohna?', answer: 'Sohna Road is the corridor running from central Gurugram towards Sohna, while Sohna is the town and the sectors around it further south.' },
-        { question: 'Do you cover sectors outside Sohna?', answer: 'Yes, we cover South of Gurugram broadly. Share your preferred sectors and we’ll suggest relevant properties.' },
-      ],
-      filter: { segment: '', location: southGgn?._id },
-      relatedLinks: [{ label: 'Properties in Sohna', href: '/properties-in-sohna' }],
-      seo: { title: 'Properties in South Gurgaon – Real Estate in South of Gurugram', description: 'Explore real estate in South Gurgaon: residential and commercial properties between Sohna Road and Sohna. Expert guidance from Propzar Realtors.' },
-    },
-  ];
+  // Gurugram keyword pages (see scripts/data/branding.js)
+  const landing = LANDING_PAGES;
   for (const [i, p] of landing.entries()) await upsert(LandingPage, { slug: p.slug }, { ...p, sortOrder: i, published: true });
   console.log('✔ Landing pages');
+
+  /* ---------------- Gurugram & Delhi NCR positioning (hero, copy, SEO, location order) ---------------- */
+  await applyBranding({ keepDemo: true });
 
   await mongoose.disconnect();
   console.log('Done.');

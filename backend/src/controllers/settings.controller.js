@@ -34,6 +34,8 @@ exports.updateWebsite = async (req, res) => {
   const site = await WebsiteSettings.get();
   const b = req.body;
   if (b.about?.body !== undefined) b.about.body = cleanRichText(b.about.body);
+  if (b.director?.message !== undefined) b.director.message = cleanRichText(b.director.message);
+  if (b.region?.body !== undefined) b.region.body = cleanRichText(b.region.body);
   if (b.legal?.privacyHtml !== undefined) b.legal.privacyHtml = cleanRichText(b.legal.privacyHtml);
   if (b.legal?.termsHtml !== undefined) b.legal.termsHtml = cleanRichText(b.legal.termsHtml);
   if (b.contact?.mapEmbedUrl !== undefined) b.contact.mapEmbedUrl = cleanMapEmbed(b.contact.mapEmbedUrl);

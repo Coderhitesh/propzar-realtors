@@ -4,11 +4,11 @@ import Footer from './Footer';
 import ContactDock from './ContactDock';
 import EnquiryProvider from './EnquiryProvider';
 import JsonLd from './JsonLd';
-import { getSettings, getCategories, getLandingPages } from '@/lib/api';
+import { getSettings, getLandingPages, getExplore } from '@/lib/api';
 import { organizationSchema } from '@/lib/schema';
 
 export default async function SiteShell({ children }) {
-  const [{ site, seo }, categories, landing] = await Promise.all([getSettings(), getCategories(), getLandingPages()]);
+  const [{ site, seo }, landing, explore] = await Promise.all([getSettings(), getLandingPages(), getExplore()]);
   const ga = site.analytics?.gaMeasurementId;
   const gtm = site.analytics?.gtmId;
 
@@ -19,7 +19,7 @@ export default async function SiteShell({ children }) {
       </a>
       <Header site={site} transparentOnTop />
       <main id="main">{children}</main>
-      <Footer site={site} categories={categories} landing={landing} />
+      <Footer site={site} landing={landing} explore={explore} />
       <ContactDock phone={site.contact?.phone} whatsapp={site.contact?.whatsapp} whatsappMessage={site.contact?.whatsappMessage} />
       <JsonLd data={organizationSchema(site, seo)} />
 

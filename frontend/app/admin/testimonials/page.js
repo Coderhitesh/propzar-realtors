@@ -23,7 +23,7 @@ export default function TestimonialsAdmin() {
         renderForm={({ values, set, bind, errors }) => (
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Client name" required error={errors.name}><Input {...bind('name')} /></Field>
-            <Field label="Designation / location" hint="e.g. Home buyer, Sohna"><Input {...bind('designation')} /></Field>
+            <Field label="Designation / location" hint="e.g. Home buyer, Gurugram"><Input {...bind('designation')} /></Field>
             <Field label="Feedback" required error={errors.content} className="sm:col-span-2"><Textarea rows={5} {...bind('content')} /></Field>
             <Field label="Property / project"><Input {...bind('propertyName')} /></Field>
             <Field label="Source" hint="e.g. Google review, WhatsApp feedback"><Input {...bind('source')} /></Field>

@@ -27,7 +27,7 @@ function LandingList() {
     <>
       <PageHeader
         title="SEO landing pages"
-        description="Keyword-focused pages such as /property-dealers-in-sohna. Each needs unique content to avoid duplicate SEO."
+        description="Keyword-focused pages such as /property-dealers-in-gurgaon. Each needs unique content to avoid duplicate SEO."
         actions={<Link href="/admin/landing-pages/new"><Button><Plus size={15} /> New page</Button></Link>}
       />
       <Card bodyClass="">

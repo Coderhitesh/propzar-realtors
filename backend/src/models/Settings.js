@@ -112,6 +112,18 @@ const websiteSettingsSchema = new Schema(
       showInsights: { type: Boolean, default: true },
     },
 
+    company: { reraNumber: String, reraLabel: String, registeredName: String, cin: String, gstin: String },
+    director: { name: String, designation: String, photo: imageSchema, heading: String, message: String },
+    awards: [{ title: String, year: String, issuer: String, image: imageSchema, _id: false }],
+    careers: {
+      intro: String,
+      email: String,
+      openings: [{ title: String, location: String, type: String, experience: String, description: String, _id: false }],
+    },
+    region: { heading: String, intro: String, body: String, stats: [{ value: String, label: String, _id: false }] },
+    highlights: [titledText], // homepage service strip
+    differentiators: [titledText], // "What makes us different"
+
     cta: { heading: String, text: String, primaryLabel: String, secondaryLabel: String },
     footer: { about: String, copyright: String },
     legal: { privacyHtml: String, termsHtml: String, disclaimer: String },

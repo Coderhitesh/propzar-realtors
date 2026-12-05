@@ -64,6 +64,7 @@ const property = z.object({
   projectName: os(120),
   developer: os(120),
   segment: z.enum(['residential', 'commercial']),
+  projectType: z.enum(['', 'luxury', 'affordable', 'commercial', 'plots', 'builder-floors']).optional(),
   category: objectId,
   location: objectId,
   locality: os(160),
@@ -315,6 +316,23 @@ const websiteSettings = z
       })
       .partial()
       .optional(),
+    company: z.object({ reraNumber: os(80), reraLabel: os(120), registeredName: os(160), cin: os(40), gstin: os(20) }).partial().optional(),
+    director: z.object({ name: os(80), designation: os(120), photo: image, heading: os(160), message: z.string().max(30000).optional() }).partial().optional(),
+    awards: z.array(z.object({ title: s(160), year: os(10), issuer: os(160), image })).max(60).optional(),
+    careers: z
+      .object({
+        intro: os(800),
+        email: z.string().trim().email().optional().or(z.literal('')),
+        openings: z.array(z.object({ title: s(120), location: os(120), type: os(40), experience: os(60), description: os(2000) })).max(30).optional(),
+      })
+      .partial()
+      .optional(),
+    region: z
+      .object({ heading: os(160), intro: os(800), body: z.string().max(30000).optional(), stats: z.array(z.object({ value: os(30), label: os(120) })).max(8).optional() })
+      .partial()
+      .optional(),
+    highlights: titledText,
+    differentiators: titledText,
     cta: z.object({ heading: os(160), text: os(500), primaryLabel: os(60), secondaryLabel: os(60) }).partial().optional(),
     footer: z.object({ about: os(600), copyright: os(200) }).partial().optional(),
     legal: z.object({ privacyHtml: z.string().max(100000).optional(), termsHtml: z.string().max(100000).optional(), disclaimer: os(1500) }).partial().optional(),

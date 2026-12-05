@@ -5,6 +5,8 @@ const { Schema } = mongoose;
 
 const STATUSES = ['available', 'new-launch', 'under-construction', 'ready-to-move', 'limited-availability', 'sold-out'];
 const SEGMENTS = ['residential', 'commercial'];
+// Mirrors the 'Projects' menu: Luxury, Affordable, Commercial, Gated Plots, Builder Floors
+const PROJECT_TYPES = ['luxury', 'affordable', 'commercial', 'plots', 'builder-floors'];
 
 const propertySchema = new Schema(
   {
@@ -13,6 +15,7 @@ const propertySchema = new Schema(
     projectName: { type: String, trim: true, maxlength: 120 },
     developer: { type: String, trim: true, maxlength: 120 },
     segment: { type: String, enum: SEGMENTS, required: true, index: true },
+    projectType: { type: String, enum: [...PROJECT_TYPES, ''], default: '', index: true },
     category: { type: Schema.Types.ObjectId, ref: 'PropertyCategory', index: true },
     location: { type: Schema.Types.ObjectId, ref: 'Location', index: true },
     locality: { type: String, trim: true, maxlength: 160 },
@@ -63,6 +66,7 @@ const propertySchema = new Schema(
     sortOrder: { type: Number, default: 0 },
     views: { type: Number, default: 0 },
     isDemo: { type: Boolean, default: false, index: true }, // created by `npm run seed:demo`
+    importBatch: { type: String, trim: true, index: true }, // created by `npm run seed:projects`
 
     seo: { type: seoSchema, default: () => ({}) },
     createdBy: { type: Schema.Types.ObjectId, ref: 'Admin' },
@@ -81,5 +85,7 @@ propertySchema.virtual('coverImage').get(function cover() {
 
 propertySchema.statics.STATUSES = STATUSES;
 propertySchema.statics.SEGMENTS = SEGMENTS;
+propertySchema.statics.PROJECT_TYPES = PROJECT_TYPES;
+propertySchema.index({ published: 1, projectType: 1, location: 1 });
 
 module.exports = mongoose.model('Property', propertySchema);

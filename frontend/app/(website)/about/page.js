@@ -37,7 +37,7 @@ export default async function AboutPage() {
               ) : (
                 <div className="absolute inset-0 flex flex-col justify-end p-10 text-white">
                   <span className="font-display text-[8rem] font-extrabold leading-none">{site.establishedYear || 2022}</span>
-                  <span className="mt-4 text-sm uppercase tracking-[0.2em] text-white/60">Established in Sohna</span>
+                  <span className="mt-4 text-sm uppercase tracking-[0.2em] text-white/60">Gurugram · Delhi NCR</span>
                 </div>
               )}
             </div>

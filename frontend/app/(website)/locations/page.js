@@ -10,7 +10,7 @@ import CtaBand from '@/components/site/CtaBand';
 export const revalidate = 300;
 
 export async function generateMetadata() {
-  return buildMetadata({ key: 'locations', title: 'Locations – Sohna & South of Gurugram', path: '/locations' });
+  return buildMetadata({ key: 'locations', title: 'Locations – Gurugram & Delhi NCR', path: '/locations' });
 }
 
 export default async function LocationsPage() {
@@ -21,7 +21,7 @@ export default async function LocationsPage() {
       <PageHero
         eyebrow="Where we work"
         title="Locations"
-        intro="Our focus is Sohna and the South of Gurugram corridor. Explore each area’s character and current listings."
+        intro="Gurugram’s growth corridors and Delhi NCR. Explore each area’s character and current listings."
         crumbs={[{ label: 'Locations' }]}
         siteUrl={seo.siteUrl}
       />

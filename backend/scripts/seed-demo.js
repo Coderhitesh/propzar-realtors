@@ -13,6 +13,7 @@ require('dotenv').config();
 const mongoose = require('mongoose');
 const env = require('../src/config/env');
 const { Property, PropertyCategory, Location, WebsiteSettings } = require('../src/models');
+const { HERO_SLIDES } = require('./data/branding');
 
 const U = (id, w = 1800) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
 const img = (id, alt) => ({ url: U(id), alt });
@@ -263,10 +264,9 @@ async function run() {
 
   /* ---------- category & location images (only if empty) ---------- */
   const catImg = {
-    apartments: img(IMG.aptA, 'Apartments in Sohna'),
+    apartments: img(IMG.aptA, 'Apartments in Gurugram'),
     'independent-floors': img(IMG.houseC, 'Independent floors'),
-    plots: img(IMG.field, 'Plots in Sohna'),
-    villas: img(IMG.villa, 'Villas'),
+    plots: img(IMG.field, 'Residential plots'),
     'shops-retail': img(IMG.retail, 'Retail shops'),
     'office-spaces': img(IMG.officeInt, 'Office spaces'),
   };
@@ -284,35 +284,7 @@ async function run() {
   /* ---------- hero slider + about image (only if empty) ---------- */
   const site = await WebsiteSettings.get();
   if (!site.hero?.slides?.length) {
-    site.set('hero.slides', [
-      {
-        image: img(IMG.luxEvening, 'Premium home in Sohna at dusk'),
-        eyebrow: 'Property consultants · Sohna, Gurugram',
-        heading: 'Find your dream address in Sohna',
-        highlight: 'dream address',
-        description: 'Curated residential and commercial properties across Sohna and South of Gurugram, with honest local guidance.',
-        ctaLabel: 'Explore properties',
-        ctaHref: '/properties',
-      },
-      {
-        image: img(IMG.villa, 'Luxury villa'),
-        eyebrow: 'Luxury collection',
-        heading: 'Villas & penthouses with Aravalli views',
-        highlight: 'Aravalli views',
-        description: 'Private gardens, sky decks and open layouts in Sohna’s most scenic pockets.',
-        ctaLabel: 'View luxury homes',
-        ctaHref: '/properties?luxury=1',
-      },
-      {
-        image: img(IMG.officeTower, 'Commercial building'),
-        eyebrow: 'Commercial',
-        heading: 'Shops, SCOs & offices that work for you',
-        highlight: 'work for you',
-        description: 'High-street retail, SCO plots and office spaces on Sohna Road and South of Gurugram.',
-        ctaLabel: 'Commercial properties',
-        ctaHref: '/commercial-properties-in-sohna',
-      },
-    ]);
+    site.set('hero.slides', HERO_SLIDES);
   }
   if (!site.about?.image?.url) site.set('about.image', img(IMG.intA, 'Propzar Realtors consultation'));
   await site.save();

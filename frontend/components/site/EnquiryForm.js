@@ -161,7 +161,7 @@ export default function EnquiryForm({ propertyId, source = 'website', compact = 
 
       <div>
         <label htmlFor={`m-${source}`} className={label}>Your requirement</label>
-        <textarea id={`m-${source}`} className={`${field} min-h-[96px] resize-y`} value={values.message} onChange={set('message')} rows={3} placeholder="E.g. 3 BHK apartment in Sohna, ready to move" />
+        <textarea id={`m-${source}`} className={`${field} min-h-[96px] resize-y`} value={values.message} onChange={set('message')} rows={3} placeholder="E.g. 3 BHK on Dwarka Expressway, ready to move" />
         {err('message')}
       </div>
 

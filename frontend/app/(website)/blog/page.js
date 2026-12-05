@@ -12,6 +12,6 @@ export async function generateMetadata({ searchParams }) {
 export default async function BlogIndex({ searchParams }) {
   const sp = await searchParams;
   const page = Math.max(1, Number(sp?.page) || 1);
-  return <BlogListing page={page} basePath="/blog" title="Real estate insights" intro="Buyer guides, neighbourhood notes and market context for Sohna and South of Gurugram." />;
+  return <BlogListing page={page} basePath="/blog" title="Real estate insights" intro="Buyer guides, neighbourhood notes and market context for Gurugram and Delhi NCR." />;
 }
 

@@ -9,7 +9,7 @@ import { EnquireButton } from '@/components/site/EnquiryProvider';
 export const revalidate = 300;
 
 export async function generateMetadata() {
-  return buildMetadata({ key: 'services', title: 'Real Estate Services in Sohna', path: '/services' });
+  return buildMetadata({ key: 'services', title: 'Real Estate Services in Gurugram', path: '/services' });
 }
 
 export default async function ServicesPage() {

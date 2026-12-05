@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { MapPin, BedDouble, Maximize2, ArrowUpRight, Sparkles } from 'lucide-react';
 import SafeImage from './SafeImage';
+import ProjectArt from './ProjectArt';
+import { PROJECT_TYPE } from '@/lib/site-nav';
 import { EnquireButton } from './EnquiryProvider';
 import { STATUS_LABELS } from '@/lib/config';
 import { areaLabel, mediaUrl, priceLabel, cx } from '@/lib/format';
@@ -20,7 +22,7 @@ function Badges({ p }) {
         <span className={cx('rounded-full px-3 py-1 text-[11px] font-bold shadow-sm', STATUS_COLOR[p.status] || 'bg-white text-ink-900')}>{STATUS_LABELS[p.status]}</span>
       )}
       {p.isLuxury && (
-        <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-gold-500 to-gold-300 px-3 py-1 text-[11px] font-bold text-ink-900 shadow-sm">
+        <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-wine-600 to-gold-300 px-3 py-1 text-[11px] font-bold text-ink-900 shadow-sm">
           <Sparkles size={11} /> Luxury
         </span>
       )}
@@ -35,13 +37,14 @@ export default function PropertyCard({ p, variant = 'grid', priority = false }) 
   const href = `/properties/${p.slug}`;
   const loc = [p.locality, p.location?.name].filter(Boolean).join(', ');
   const img = p.images?.[0];
-  const typeLabel = p.category?.name || (p.segment === 'commercial' ? 'Commercial' : 'Residential');
+  const typeLabel = [PROJECT_TYPE[p.projectType]?.short || p.category?.name || (p.segment === 'commercial' ? 'Commercial' : 'Residential'), p.developer].filter(Boolean).join(' · ');
+  const art = <ProjectArt p={p} />;
 
   if (variant === 'list') {
     return (
       <article className="group card grid overflow-hidden transition duration-500 hover:-translate-y-1 hover:shadow-(--shadow-lift) sm:grid-cols-[minmax(0,340px)_1fr]">
         <Link href={href} className="relative block aspect-[4/3] overflow-hidden sm:aspect-auto sm:min-h-[250px]" tabIndex={-1} aria-hidden="true">
-          <SafeImage src={img?.url ? mediaUrl(img.url) : ''} alt={img?.alt || p.title} fill sizes="(min-width:640px) 340px, 100vw" priority={priority} className="object-cover transition duration-700 group-hover:scale-105" />
+          <SafeImage src={img?.url ? mediaUrl(img.url) : ''} alt={img?.alt || p.title} fallback={art} fill sizes="(min-width:640px) 340px, 100vw" priority={priority} className="object-cover transition duration-700 group-hover:scale-105" />
           <Badges p={p} />
         </Link>
         <div className="flex flex-col p-6 sm:p-7">
@@ -70,6 +73,7 @@ export default function PropertyCard({ p, variant = 'grid', priority = false }) 
         <SafeImage
           src={img?.url ? mediaUrl(img.url) : ''}
           alt={img?.alt || `${p.title}${p.location?.name ? `, ${p.location.name}` : ''}`}
+          fallback={art}
           fill
           priority={priority}
           sizes="(min-width:1280px) 420px, (min-width:768px) 50vw, 100vw"

@@ -1,0 +1,226 @@
+# Developer projects across Gurugram, Sohna & Delhi NCR.
+# Columns: TYPE | Project | Developer | Locality | City | Units (label=size;…) | Price | Status
+# TYPE: L luxury · A affordable · C commercial · P plots (sizes in sq.yd.) · B builder floors
+# Price: 3.71Cr-4.54Cr · 75L-85L · OR (on request). Status: RTM · UC:<possession> · blank
+# Prices are INDICATIVE market figures – verify with the developer before publishing price-sensitive claims.
+
+# ---------------------------------------------------------------- LUXURY / RESIDENTIAL
+L|Bhumika The Icon Residences|Bhumika Realty|Sector 27A|Faridabad|3 BHK + Study=2650;3 BHK + Study + SR=2950|3.71Cr-4.54Cr|
+L|MVN Aero One|MVN Infrastructure|Sector 37D|Gurugram|4 BHK + SR=4219;5 BHK=5209|9.28Cr-11.46Cr|
+L|TARC Ishva|TARC Developers|Sector 63A|Gurugram|3 BHK=2850;3 BHK + Study=2950;4 BHK + SR=3900|5.84Cr-8Cr|
+L|Smart World The Edition|Smart World Developers|Sector 66|Gurugram|3 BHK + Study=2945;4 BHK + Study=3505|5.75Cr-5.92Cr|
+L|Hero Homes The Palatial|Hero Homes|Sector 104|Gurugram|3 BHK + Study=2800;4 BHK + Study=3500|4.55Cr|
+L|Conscient Hines Elevate|Conscient Infrastructure|Sector 59|Gurugram|3 BHK=2095;3 BHK + Study=2295;3 BHK=2595|5.38Cr-6.63Cr|
+L|SS Cendana Residences|SS Group|Sector 83|Gurugram|3 BHK=1450;3 BHK + Study=1850|OR|UC:March 2027
+L|Smart World One DXP|Smart World Developers|Sector 113|Gurugram|2 BHK + Study=1377;3 BHK + Study=1806;3 BHK + Study + SR=2015|2.49Cr-4.73Cr|
+L|BPTP Sector 37D|BPTP Group|Sector 37D|Gurugram||5.42Cr|
+L|Whiteland Sector 103|Whiteland Corporation|Sector 103|Gurugram||3.20Cr-5.12Cr|
+L|Emaar Digihomes|Emaar India|Sector 62|Gurugram|2 BHK=1508;3 BHK=2567;3 BHK=2588|3.17Cr-5.44Cr|
+L|Krisumi Waterfall Residences|Krisumi Corporation|Sector 36A|Gurugram|2 BHK=1448;3 BHK=1967;3 BHK + Study=2503|2.90Cr-5.01Cr|
+L|Ambience Creacions|Ambience Group|Sector 22|Gurugram|2 BHK=1380;3 BHK=1860;3 BHK=2781|OR|
+L|ATS Triumph|ATS Infrastructure|Sector 104|Gurugram|3 BHK=2290;4 BHK + SR=3190|2.7Cr-3.7Cr|RTM
+L|Godrej Habitat|Godrej Properties|Sector 3|Gurugram|2 BHK=1444;3 BHK=2078;4 BHK=2694|OR|
+L|Elan The Presidential|Elan Group|Sector 106|Gurugram||4.36Cr-6.87Cr|
+L|SS The Coralwood|SS Group|Sector 84|Gurugram|3 BHK=1750;3 BHK=1890|1.42Cr-2.25Cr|RTM
+L|Orris Aster Court Premier|Orris Group|Sector 85|Gurugram|3 BHK + SR;4 BHK + SR|OR|
+L|Ireo Gurgaon Hills|Ireo Group|Gwal Pahari|Gurugram|3 BHK=4784;4 BHK=6340;5 BHK=10901|3.80Cr-8.27Cr|RTM
+L|Ireo Grand Arch|Ireo Group|Sector 58|Gurugram|2 BHK=1375;3 BHK=2164;4 BHK=2857|OR|RTM
+L|Satya The Hermitage|Satya Group|Sector 103|Gurugram|1 BHK=558;2 BHK=1533;3 BHK=1947|39L-1.87Cr|RTM
+L|Bestech Park View Ananda|Bestech Group|Sector 81|Gurugram|2 BHK=1360;3 BHK=1645;3 BHK=1660|OR|RTM
+L|Eldeco Accolade|Eldeco Group|Sohna|Sohna|2 BHK=1280;3 BHK + Study + SR=2131|1.02Cr-1.70Cr|RTM
+L|Puri Emerald Bay|Puri Constructions|Sector 104|Gurugram|2 BHK=1550;2 BHK + Study=1700;3 BHK + SR=2450|1.04Cr-1.90Cr|RTM
+L|ILD Spire Greens|ILD Group|Sector 37C|Gurugram|2 BHK=985;2 BHK=1015;3 BHK=1335|1.05Cr-1.4Cr|RTM
+L|Puri Diplomatic Residences|Puri Constructions|Sector 111|Gurugram|3 BHK + Study + SR=2282;3 BHK + Study + SR=2800|4.18Cr-6.95Cr|
+L|Signature Global City 79B|Signature Global|Sector 79B|Gurugram|2 BHK=1211;3 BHK=1556;3 BHK + Study=1831|2.43Cr-3.74Cr|
+L|Ramprastha Primera|Ramprastha Group|Sector 37D|Gurugram|3 BHK=1775;3 BHK + Study=1800|1.80Cr-1.85Cr|RTM
+L|Ashiana Anmol|Ashiana Housing|Sector 33|Sohna|2 BHK=1275;3 BHK=1527;3 BHK=1884|1.27Cr-1.96Cr|RTM
+L|Antriksh Central Avenue|Antriksh Group|Sector 33|Gurugram|3 BHK + Study=2075;3 BHK + Study + SR=2365;3 BHK + Study + SR=2375|OR|
+L|Eldeco Acclaim|Eldeco Group|Sohna|Sohna|2 BHK=1264;2 BHK + Study=1457;3 BHK=1751|OR|
+L|Paras Dews|Paras Buildtech|Sector 106|Gurugram|2 BHK=1385;3 BHK=1665;4 BHK=2355|1.33Cr-3.99Cr|RTM
+L|Whiteland The Aspen|Whiteland Corporation|Sector 76|Gurugram|3 BHK=2937;4 BHK + SR=3680;4 BHK + SR=4054|4Cr-7.20Cr|
+L|M3M Golf Estate|M3M India|Sector 65|Gurugram|3 BHK + Study + SR=3986;4 BHK Penthouse + SR=4581;5 BHK Penthouse + SR=5583|7.13Cr-28.76Cr|RTM
+L|Signature Global City 92 Phase 2|Signature Global|Sector 92|Gurugram|2 BHK=1197;3 BHK=1825|1.44Cr-1.85Cr|
+L|Silverglades The Melia|Silverglades|Sector 35|Sohna|2 BHK=1250;2 BHK=1350;3 BHK=1750|1.35Cr-2.20Cr|RTM
+L|BPTP Visionnaire|BPTP Group|Sector 70|Gurugram||4Cr-9Cr|RTM
+L|BPTP Mansions Park Prime|BPTP Group|Sector 66|Gurugram|4 BHK=2764|OR|
+L|Ireo Skyon|Ireo Group|Sector 60|Gurugram||4.10Cr|RTM
+L|Ashiana Mulberry|Ashiana Housing|Sector 2|Sohna|2 BHK=1465;3 BHK=1730|1.49Cr-1.76Cr|
+L|Central Park Lake Front Towers|Central Park|Sector 32 & 33|Sohna|3 BHK=1590;3 BHK + SR=2134;4 BHK + SR=2407|3.5Cr-4Cr|
+L|Central Park The Room|Central Park|Sector 32 & 33|Sohna|1 BHK=837;2 BHK=1188|1.65Cr-1.78Cr|
+L|Bestech Park View Spa|Bestech Group|Sector 47|Gurugram|3 BHK=2995;4 BHK=3495;4 BHK Penthouse=3715|OR|RTM
+L|Breez Flora Avenue 33|Breez Builder|Sector 33|Sohna|2 BHK=1032;3 BHK=1332;3 BHK=1342|1.10Cr-1.64Cr|RTM
+L|Vipul World|Vipul Group|Sector 48|Gurugram||3Cr|RTM
+L|Central Park Cerise Suites|Central Park|Sector 32 & 33|Sohna|2 BHK + Study=1210;2 BHK + Study=1255|1.21Cr-1.25Cr|RTM
+L|Bestech Altura|Bestech Group|Sector 79|Gurugram|3 BHK=2015;3 BHK=2050;3 BHK + Study=2150|2.52Cr-3.61Cr|UC:
+L|Suncity Vatsal Valley|Suncity Projects|Sector 2|Sohna|2 BHK=1030;2 BHK=1130;3 BHK=1430|OR|
+L|Imperia Esfera|Imperia Structures|Sector 37C|Gurugram|2 BHK + Study=1578;3 BHK + Study=1815;3 BHK + Study + SR=2035|1.26Cr-2.08Cr|RTM
+L|Smart World Gems|Smart World Developers|Sector 89|Gurugram|2 BHK + Study=1100;3 BHK=1600|1.33Cr-1.71Cr|
+L|Whiteland Blissville|Whiteland Corporation|Sector 76|Gurugram|3 BHK=1309;3 BHK=1563;4 BHK + Study=1600|2.04Cr-2.6Cr|
+L|BPTP Terra|BPTP Group|Sector 37D|Gurugram|3 BHK + SR=1691;4 BHK + Study=1998|2.03Cr-2.40Cr|RTM
+L|Microtek Greenburg|Microtek Infra|Sector 86|Gurugram|2 BHK=1480;3 BHK=1895;3 BHK=2285|2.26Cr-4.68Cr|RTM
+L|Raheja Riyasat Hills|Raheja Developers|Sector 95B|Gurugram||OR|
+L|M3M Skycity|M3M India|Sector 65|Gurugram|2 BHK=1250;3 BHK + Study=1800;4 BHK + Study + SR=2000|1.53Cr-2.45Cr|
+L|BPTP Park Serene|BPTP Group|Sector 37D|Gurugram|3 BHK=1815;3 BHK + SR + Study=2312;4 BHK=2450|OR|RTM
+L|BPTP Park Generations|BPTP Group|Sector 37D|Gurugram|2 BHK + Study=1525;3 BHK=1815|1.70Cr-2.06Cr|RTM
+L|Satya The Legend|Satya Group|Sector 57|Gurugram||2Cr-2.25Cr|RTM
+L|Umang Winter Hills 77|Umang Realtech|Sector 77|Gurugram|2 BHK=1260;3 BHK=1515;3 BHK=1735|OR|RTM
+L|BPTP Spacio|BPTP Group|Sector 37D|Gurugram|2 BHK=1000;3 BHK=1225;3 BHK + Study=1855|OR|
+L|Godrej Nature Plus|Godrej Properties|Sector 33|Sohna|2 BHK=1310;2 BHK + Study=1526;3 BHK=1649|1.52Cr-1.55Cr|
+L|Raheja Atharva|Raheja Developers|Sector 109|Gurugram|3 BHK=2381;3 BHK=3054;4 BHK + Study=4023|2Cr-4Cr|RTM
+L|BPTP Freedom Park Life|BPTP Group|Sector 57|Gurugram|3 BHK=2587|3.70Cr|RTM
+L|Bestech Park View Sanskruti|Bestech Group|Sector 92|Gurugram|3 BHK + SR=1995;3 BHK + SR=2120;4 BHK + SR=2325|2.59Cr-3.22Cr|RTM
+L|BPTP Park Prime|BPTP Group|Sector 66|Gurugram|3 BHK=1360;4 BHK=1999|90L-1.9Cr|RTM
+L|Signature Global City 37D|Signature Global|Sector 37D|Gurugram|2 BHK=990;3 BHK=1250;3 BHK + Study=1440|1.10Cr-1.70Cr|RTM
+L|Supertech Hill Crest|Supertech Limited|Sector 2|Sohna|3 BHK=1350;3 BHK=1390;3 BHK=1700|OR|
+L|CHD Y Suites|CHD Developers|Sector 34|Sohna|1 BHK=351|58L|
+L|Godrej Serenity|Godrej Properties|Sector 33|Sohna|2 BHK=930;2 BHK=986;3 BHK=1174|1.51Cr-2.3Cr|
+L|Supertech Officer Enclave|Supertech Limited|Sector 2|Sohna|2 BHK=985;3 BHK=1345;3 BHK=1720|OR|
+L|TARC Tripundra|TARC Developers|Rajokri|New Delhi|3 BHK;4 BHK|OR|
+L|Godrej Connaught One|Godrej Properties|Connaught Place|New Delhi|3 BHK;4 BHK|OR|
+L|Raheja The Leela Sky Villas|Raheja Developers|Patel Nagar|New Delhi|3 BHK;4 BHK;5 BHK|OR|
+
+# ---------------------------------------------------------------- BUILDER FLOORS (developer projects)
+B|BPTP Pedestal|BPTP Group|Sector 70|Gurugram|Independent Floor=182;Independent Floor=260|OR|RTM
+B|Raheja Vedaanta Floors|Raheja Developers|Sector 108|Gurugram|Independent Floor|90L-1.3Cr|RTM
+B|Central Park Flamingo Floors|Central Park|Sector 32 & 33|Sohna|2 BHK + Study=1093;3 BHK=1230|1.78Cr-2.25Cr|
+
+# ---------------------------------------------------------------- AFFORDABLE HOUSING
+A|Breez Global Heights 88A|Breez Builder|Sector 88A|Gurugram|2 BHK=520;2 BHK=544;2 BHK=553|75L-85L|UC:December 2026
+A|Breez Global Heights 89|Breez Builder|Sector 89|Gurugram|3 BHK=645;3 BHK=646|70L-72L|
+A|HCBS Sports Ville|HCBS Developers|Sector 2 & 35|Sohna|1 BHK=321;1 BHK=324;2 BHK=519|35L-70L|RTM
+A|Breez Global Heights|Breez Builder|Sector 33|Sohna|1 BHK=394;1 BHK=414;2 BHK=597|30L-60L|RTM
+A|Tulsiani Easy In Homes|Tulsiani Group|Sector 35|Sohna|1 BHK=340;2 BHK=506|OR|
+A|Signature Global Prime|Signature Global|Sector 63A|Gurugram|2 BHK=573;2 BHK=578;2 BHK=590|OR|
+A|AVL 36|AVL Infrastructure|Sector 36A|Gurugram|1 BHK=337;1 BHK=370;1 BHK=460|50L-95L|
+A|Signature The Roselia|Signature Global|Sector 95A|Gurugram|2 BHK=514;2 BHK=569|60L-80L|RTM
+A|Conscient Habitat 102|Conscient Infrastructure|Sector 102|Gurugram|2 BHK=605;3 BHK=645|OR|
+A|Agrante Kavyam Homes|Agrante Realty|Sector 108|Gurugram|2 BHK=488;2 BHK=512|OR|RTM
+A|Signature The Millennia|Signature Global|Sector 37D|Gurugram|2 BHK=519;2 BHK=552;2 BHK=586|60L-80L|RTM
+A|Signature Global Park|Signature Global|Sector 36|Sohna|2 BHK=1153;3 BHK=1210;3 BHK=1439|70L-1.95Cr|
+A|MRG The Balcony|MRG Group|Sector 93|Gurugram|2 BHK=590;2 BHK=607;2 BHK=645|65L-80L|RTM
+A|Pyramid Heights|Pyramid Infratech|Sector 85|Gurugram|1 BHK=308;2 BHK=580;2 BHK=591|OR|
+A|MRG Ultimus|MRG Group|Sector 90|Gurugram|2 BHK=612;2 BHK=613;2 BHK=616|OR|
+A|MRG The Meridian|MRG Group|Sector 89|Gurugram|2 BHK=534;2 BHK=541;2 BHK=626|63L-75L|
+A|Pyramid Pride|Pyramid Infratech|Sector 76|Gurugram|2 BHK=578;2 BHK=580;2 BHK=591|50L-65L|
+A|ROF Amaltas|ROF Builders|Sector 92|Gurugram|1 BHK=312;1 BHK=314;1 BHK=326|36L-75L|
+A|ROF Alante|ROF Builders|Sector 108|Gurugram|1 BHK=330;1 BHK=333|OR|
+A|Supertech The Valley|Supertech Limited|Sector 78|Gurugram|1 BHK=350;1 BHK=357;2 BHK=540|28L-65L|
+A|Signature Proxima 1|Signature Global|Sector 89|Gurugram|2 BHK=581;2 BHK=590;2 BHK=598|65L-80L|RTM
+A|Signature Proxima 2|Signature Global|Sector 89|Gurugram|2 BHK=581;2 BHK=588;2 BHK=598|65L-80L|RTM
+A|MVN Athens|MVN Infrastructure|Sector 5|Sohna|1 BHK=341;2 BHK=457;2 BHK=478|OR|RTM
+A|Zara Roma|Zara Group|Sector 95B|Gurugram|2 BHK=560;2 BHK + Study=621;2 BHK + Study=646|OR|
+A|Arete Our Homes 3|Arete Group|Sector 6|Sohna|1 BHK=344;1 BHK=358;2 BHK=602|35L-68L|RTM
+A|Pareena Om Apartments|Pareena Infrastructures|Sector 112|Gurugram|2 BHK=561;2 BHK=601;2 BHK=602|55L-60L|RTM
+A|Signature The Serenas|Signature Global|Sector 36|Sohna|2 BHK=531;2 BHK=583|OR|
+A|ROF Ananda 95|ROF Builders|Sector 95|Gurugram|1 BHK=398;1 BHK=399;1 BHK=422|OR|RTM
+A|Apex Our Homes|Apex Buildwell|Sector 37C|Gurugram|2 BHK=810;2 BHK=950|50L-60L|RTM
+A|OSB Expressway Towers|OSB Group|Sector 109|Gurugram|1 BHK=324;2 BHK=344;2 BHK + Study=345|35L-55L|
+A|Signature The Millennia 4|Signature Global|Sector 37D|Gurugram|2 BHK=580;2 BHK=585;2 BHK=588|OR|
+A|HCBS Auroville|HCBS Developers|Sector 103|Gurugram|2 BHK=497;2 BHK=498;3 BHK=640|50L-60L|
+A|Pareena Rama Homes|Pareena Infrastructures|Sector 89|Gurugram|3 BHK=644;3 BHK=645|OR|
+A|Pyramid Urban 67A|Pyramid Infratech|Sector 67A|Gurugram|2 BHK=591;2 BHK=597|60L-70L|RTM
+A|GLS South Avenue|GLS Infra Group|Sector 92|Gurugram|2 BHK=563;3 BHK=645|OR|
+A|ROF Ambliss|ROF Builders|Sector 78|Gurugram|2 BHK=493;2 BHK=503;2 BHK + Study=643|OR|
+A|Royal Green Heights|Royal Green Realty|Sector 62|Gurugram|2 BHK=502;3 BHK=615;3 BHK=646|OR|
+A|Signature Orchard Avenue|Signature Global|Sector 93|Gurugram|1 BHK=334;1 BHK=400;1 BHK=426|OR|RTM
+A|Signature Orchard Avenue 2|Signature Global|Sector 93|Gurugram|2 BHK=539;2 BHK=577;2 BHK=595|OR|
+A|Signature Global Aspire|Signature Global|Sector 95|Gurugram|2 BHK=548;2 BHK=585;2 BHK=586|55L-60L|
+A|Signature Grand IVA|Signature Global|Sector 103|Gurugram|1 BHK=350;1 BHK=356;1 BHK=359|OR|RTM
+A|Signature Global Superbia|Signature Global|Sector 95|Gurugram|2 BHK=585;2 BHK=586;2 BHK=594|75L-80L|
+A|MRG The Skyline|MRG Group|Sector 106|Gurugram|2 BHK=622;2 BHK=623|OR|
+A|Breez Global Hill View|Breez Builder|Sector 11|Sohna|2 BHK=554;2 BHK=585|35L-40L|RTM
+A|Pyramid Elite|Pyramid Infratech|Sector 86|Gurugram|2 BHK=572;2 BHK=573;2 BHK=581|60L-68L|
+A|Pyramid Fusion Homes|Pyramid Infratech|Sector 70A|Gurugram|2 BHK=578;2 BHK=580;2 BHK=591|OR|
+A|Pyramid Urban Homes 2|Pyramid Infratech|Sector 86|Gurugram|1 BHK=335;1 BHK=340;1 BHK=347|OR|
+A|True Habitat Bodh 79|True Habitat|Sector 79|Gurugram||OR|
+A|Zara Aavaas 3|Zara Group|Sector 104|Gurugram|2 BHK=581;3 BHK=643|60L-80L|
+A|Landmark The Homes 81|Landmark Group|Sector 81|Gurugram|1 BHK=348;1 BHK=398;2 BHK=566|OR|
+A|Yashika 104|Yashika Group|Sector 104|Gurugram|1 BHK + Study=515;1 BHK + Study=518;2 BHK=482|OR|
+A|Conscient Habitat 99A|Conscient Infrastructure|Sector 99A|Gurugram|2 BHK=446|43.75L-51L|RTM
+A|Signature Global Imperial|Signature Global|Sector 88A|Gurugram|1 BHK=398;3 BHK=646|OR|UC:2026
+A|Conscient Habitat Prime|Conscient Infrastructure|Sector 99A|Gurugram|2 BHK=552;2 BHK=553;2 BHK + Study=645|OR|
+A|Signature Golf Greens|Signature Global|Sector 79|Gurugram|1 BHK=355;1 BHK=356;1 BHK=399|28L-65L|
+A|GLS Avenue 51|GLS Infra Group|Sector 92|Gurugram|1 BHK=306;2 BHK=591;3 BHK=641|35L-65L|RTM
+
+# ---------------------------------------------------------------- COMMERCIAL
+C|Omaxe The Omaxe State|Omaxe Group|Sector 19B, Dwarka|New Delhi|Retail Shops;Food Court|52L|UC:December 2029
+C|Bhumika The Icon|Bhumika Realty|Sector 27A|Faridabad|Retail Shops=200;Retail Shops=250;Food Court;Multiplex|84L-4.20Cr|UC:December 2029
+C|MVN Mall|MVN Infrastructure|Sector 37D|Gurugram|Retail Shops=150;Retail Shops=300;Retail Shops=450|58L-3.70Cr|
+C|Maxvel Pavilion|Maxvel Group|Sector 10, Dwarka|New Delhi|Retail Shops=100;Retail Shops=200|96L-3.25Cr|
+C|SPJ Vedatam|SPJ Group|Sector 14|Gurugram|Retail Shops=300;Food Court=600|50L-1Cr|
+C|Signature Global Signum 88A|Signature Global|Sector 88A|Gurugram|Retail Shops=250;Retail Shops=350;Retail Shops=600|OR|
+C|Breez Global City Centre 88A|Breez Builder|Sector 88A|Gurugram|Retail Shops=258;Retail Shops=681|OR|
+C|JMS Crosswalk|JMS Buildtech|Sector 93|Gurugram|Retail Shops=100;Retail Shops=118;Retail Shops=394|87.51L-2.22Cr|RTM
+C|Orris Floreal Towers|Orris Group|Sector 83|Gurugram|Retail Shops=270|50L-2.20Cr|RTM
+C|Baani Centre Point|Baani Group|Sector 80|Gurugram|Retail Shops=300|1.08Cr|
+C|Omaxe Kaushambi|Omaxe Group|Kaushambi|Ghaziabad|Office Space=516;Retail Shops=704;Food Court|69L-77L|
+C|Migsun Rohini Central|Migsun Group|Sector 22, Rohini|New Delhi|Retail Shops;Food Court|55L|
+C|Omaxe Chandni Chowk|Omaxe Group|Chandni Chowk|New Delhi|Retail Shops;Food Court|2.44Cr|
+C|AMB Selfie Street|AMB Group|Sector 92|Gurugram|Retail Shops=250;Retail Shops=350;Retail Shops=500|1.05Cr|
+C|KPDK Newtown Square|KPDK Buildtech|Sector 95A|Gurugram|Retail Shops=250;Retail Shops=300;Retail Shops=500|1.1Cr-1.8Cr|
+C|Breez Global Plaza|Breez Builder|Sector 11|Sohna|Retail Shops=204;Retail Shops=619|OR|RTM
+C|ROF Galleria 92|ROF Builders|Sector 92|Gurugram|Retail Shops|50L-60L|
+C|SVH 83 Metro Street|SVH Group|Sector 83|Gurugram|Retail Shops=200;Retail Shops=250;Retail Shops=350|62.50L-2.50Cr|
+C|Satya The Hive|Satya Group|Sector 102|Gurugram|Retail Shops|60L|RTM
+C|Conscient Prime Corner|Conscient Infrastructure|Sector 99A|Gurugram|Retail Shops=320;Retail Shops=575|63L-1.09Cr|
+C|Navi Estates The Leaf|Navi Estates|Sector 34|Sohna|Retail Shops=300;Retail Shops=400;Retail Shops=450|OR|
+C|Signature Global Infinity|Signature Global|Sector 36|Sohna|Retail Shops|81L-2.16Cr|
+C|Breez Global City Center|Breez Builder|Sector 33|Sohna|Retail Shops=643;Retail Shops=745|OR|RTM
+C|Unitech Rodeo Drive|Unitech Group|Sector 50|Gurugram|Retail Shops|99L-4.70Cr|RTM
+C|AIPL Joy Street|AIPL|Sector 66|Gurugram|Retail Shops=300;Retail Shops=500;Retail Shops=1000|OR|
+C|Elan Miracle|Elan Group|Sector 84|Gurugram|Retail Shops=300;Retail Shops=500;Food Court|1.50Cr-2.10Cr|RTM
+C|JMS Marine Square|JMS Buildtech|Sector 102|Gurugram|Retail Shops=117;Retail Shops=256;Retail Shops=350|84L-2.10Cr|
+C|M3M Corner Walk|M3M India|Sector 74|Gurugram|Retail Shops=300;Retail Shops=2000|1.30Cr-1.73Cr|RTM
+C|Conscient Central 102|Conscient Infrastructure|Sector 102|Gurugram|Retail Shops=400;Retail Shops=650|75L-1.18Cr|
+C|VLPL 83 Avenue|VLPL|Sector 83|Gurugram|Retail Shops=300;Retail Shops=500|75L-3Cr|RTM
+C|Neo Centra|Neo Developers|Sector 103|Gurugram|Retail Shops=411|82.20L-1.60Cr|
+C|Ameya Gurgaon Haat|Ameya Group|Sector 92|Gurugram|Retail Shops=209;Retail Shops=564;Retail Shops=603|56L-1.52Cr|
+C|AIPL Joy Gallery|AIPL|Sector 66|Gurugram|Retail Shops=400;Retail Shops=800;Retail Shops=1200|1Cr-4.50Cr|
+C|Signature Signum 79|Signature Global|Sector 79|Gurugram|Retail Shops=200;Retail Shops=400|35L-50L|
+C|Devika Sadar Bazaar|Devika Group|Sadar Bazar|New Delhi|Retail Shops|50L-5Cr|
+C|KW Blue Pearl|KW Group|Karol Bagh|New Delhi|Retail Shops=150;Retail Shops=200;Retail Shops=250|35L-7.50Cr|
+C|Baani The Address One|Baani Group|Sector 56|Gurugram|Retail Shops=300;Retail Shops=400;Retail Shops=500|OR|
+C|Raheja SCO|Raheja Developers|Sector 83 & 84|Gurugram|SCO Plot|OR|
+C|KLJ Square|KLJ Group|Sector 83|Gurugram|Retail Shops|OR|RTM
+C|M3M Broadway|M3M India|Sector 71|Gurugram|Retail Shops=500;Food Court=600|1Cr-1.26Cr|
+C|M3M 65th Avenue|M3M India|Sector 65|Gurugram|Retail Shops=300;Retail Shops=500|2Cr-6.28Cr|
+C|Conscient One|Conscient Infrastructure|Sector 109|Gurugram|Retail Shops|1.13Cr-2.08Cr|
+C|Spaze Boulevard II|Spaze Group|Sector 47|Gurugram|Retail Shops|90L-2.20Cr|RTM
+C|HCBS Auroville Plaza|HCBS Developers|Sector 103|Gurugram|Retail Shops=117;Retail Shops=327|30L-75L|
+C|HCBS Plaza|HCBS Developers|Sector 2 & 35|Sohna|Retail Shops=168;Retail Shops=241;Retail Shops=443|48.20L-88.60L|RTM
+C|WTC Plaza 106|Viridian RED|Sector 106|Gurugram|Retail Shops=538;Retail Shops=655|OR|RTM
+C|MRG Bazaar 89|MRG Group|Sector 89|Gurugram|Retail Shops|OR|
+C|Silverglades Merchant Plaza|Silverglades|Sector 88|Gurugram|Retail Shops|1.40Cr-2.95Cr|RTM
+C|Unitech Arcadia 2|Unitech Group|Sector 50|Gurugram|Retail Shops|93L-2.50Cr|RTM
+C|AMB Selfie Square|AMB Group|Sector 37D|Gurugram|Retail Shops=225;Retail Shops=350;Retail Shops=450|1.40Cr-2.60Cr|
+C|Spaze Boulevard I|Spaze Group|Sector 47|Gurugram|Retail Shops|1.40Cr-2.80Cr|RTM
+C|GLS Crown Plaza|GLS Infra Group|Sector 4|Sohna|Retail Shops|60L-70L|RTM
+C|Signature Signum 36|Signature Global|Sector 36|Sohna|Retail Shops|57L-2.33Cr|
+
+# ---------------------------------------------------------------- GATED PLOTS (sq.yd.)
+P|BPTP Astaire Gardens|BPTP Group|Sector 70A|Gurugram|Plot=131;Plot=178|3.04Cr-4.13Cr|RTM
+P|Raheja Vanya City|Raheja Developers|Sector 99A|Gurugram|Plot=151;Plot=156;Plot=167|1.27Cr-1.79Cr|
+P|Breez Flora Avenue 88A|Breez Builder|Sector 88A|Gurugram|Plot=126;Plot=178|2.52Cr-3.56Cr|
+P|Vatika Aspiration|Vatika Group|Sector 88B|Gurugram|Plot=90;Plot=120;Plot=150|86.40L-2.59Cr|
+P|JMS The Pearl|JMS Buildtech|Sector 95|Gurugram|Plot|1.80Cr-2.70Cr|
+P|Lion Infra Green Valley 2|Lion Infra|Sector 6|Sohna|Plot=125;Plot=155|1.50Cr-1.86Cr|
+P|Meffier Golden Park|Meffier Infra|Sector 4|Sohna|Plot=106;Plot=125;Plot=166|1.53Cr-2.40Cr|
+P|Raheja India Rashtra|Raheja Developers|Sector 88A|Gurugram|Plot=200;Plot=297;Plot=427|2.50Cr-5.34Cr|
+P|Anant Raj Estate Plots|Anant Raj|Sector 63A|Gurugram|Plot=375;Plot=500|10.29Cr-13.72Cr|RTM
+P|Corona Greens|Rambha Construction|Sector 5|Sohna|Plot=90;Plot=122;Plot=147|1.10Cr-1.97Cr|
+P|MKS County|MKS Ventures|Sector 2|Sohna|Plot=127;Plot=179|1.20Cr-1.70Cr|
+P|ATS HomeKraft Bonheur Avenue|ATS HomeKraft|Sector 35|Sohna|Plot=100;Plot=180|2Cr-3.60Cr|
+P|Ansal Shiva Som Valley|Ansal API|Sector 2 & 35|Sohna|Plot=70;Plot=133;Plot=180|1.20Cr-2.52Cr|
+P|BPTP Green Oaks|BPTP Group|Sector 70A|Gurugram|Plot|3.75Cr-4.50Cr|
+P|Emaar Emerald Hills Plots|Emaar India|Sector 65|Gurugram|Plot|OR|RTM
+P|Ireo Savannah|Ireo Group|Sector 35|Sohna|Plot=118;Plot=179|1.71Cr-2.60Cr|
+P|LID Green Valley|Lion Infra|Sector 35|Sohna|Plot=149;Plot=170|3.27Cr-3.74Cr|
+P|ROF JBP Green Meadows|ROF Builders|Sector 35 & 36|Sohna|Plot=108;Plot=125|1.99Cr-2.31Cr|
+P|GLS Arawali City|GLS Infra Group|Sector 4|Sohna|Plot=100;Plot=179|OR|
+P|Raheja Aranya City|Raheja Developers|Sector 11 & 14|Sohna|Plot=84;Plot=178|OR|
+P|JMS Mega City|JMS Buildtech|Sector 5|Sohna|Plot|1.32Cr-1.96Cr|
+P|Supertech Panchsheel Hill Estate|Supertech Limited|Sohna|Sohna|Plot=105;Plot=138|OR|
+P|Pyramid Spring Valley|Pyramid Infratech|Sector 35|Sohna|Plot=142;Plot=167|2.08Cr-2.43Cr|
+P|Shree Vardhman Plots|Shree Vardhman Group|Sector 2|Sohna|Plot=151;Plot=152|2.11Cr-2.12Cr|
+P|Paras Ekam Homes|Paras Buildtech|Sector 5|Sohna|Plot=114;Plot=179|1Cr-1.79Cr|RTM
+P|BPTP Amstoria Plots|BPTP Group|Sector 102|Gurugram|Plot|5.46Cr-12Cr|
