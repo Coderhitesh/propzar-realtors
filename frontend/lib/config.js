@@ -1,5 +1,5 @@
-export const API_URL = (process.env.API_URL || 'http://localhost:7896').replace(/\/$/, '');
-export const MEDIA_URL = (process.env.NEXT_PUBLIC_MEDIA_URL || process.env.API_URL || 'http://localhost:7896').replace(/\/$/, '');
+export const API_URL = (process.env.API_URL || 'https://api.propzaarrealtors.com').replace(/\/$/, '');
+export const MEDIA_URL = (process.env.NEXT_PUBLIC_MEDIA_URL || process.env.API_URL || 'https://api.propzaarrealtors.com').replace(/\/$/, '');
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/$/, '');
 
 /**

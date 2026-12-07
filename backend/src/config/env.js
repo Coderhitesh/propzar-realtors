@@ -19,7 +19,7 @@ const env = {
     refreshDays: Number(process.env.REFRESH_TOKEN_DAYS) || 14,
   },
   cookieSecure: bool(process.env.COOKIE_SECURE, isProd),
-  publicApiUrl: (process.env.PUBLIC_API_URL || 'http://localhost:7896').replace(/\/$/, ''),
+  publicApiUrl: (process.env.PUBLIC_API_URL || 'https://api.propzaarrealtors.com').replace(/\/$/, ''),
   frontendUrl: (process.env.FRONTEND_URL || 'http://localhost:3000').replace(/\/$/, ''),
   revalidateSecret: process.env.REVALIDATE_SECRET || '',
   smtp: {
