@@ -98,7 +98,7 @@ export default async function HomePage() {
             const Icon = TYPE_ICON[t.key];
             return (
               <Link key={t.key} href={projectHref(t.key)} className="group flex items-center gap-3 rounded-2xl px-4 py-4 transition hover:bg-white/5">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 text-gold-300 transition group-hover:bg-wine-600 group-hover:text-ink-900"><Icon size={20} /></span>
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 text-gold-300 transition group-hover:bg-gold-500 group-hover:text-ink-900"><Icon size={20} /></span>
                 <span>
                   <span className="block text-[14.5px] font-bold">{t.label}</span>
                   <span className="block text-[12px] text-white/55">{explore.types?.[t.key] ? `${explore.types[t.key]} projects` : 'View projects'}</span>
@@ -204,8 +204,8 @@ export default async function HomePage() {
             {diffs.map((it, i) => {
               const Icon = DIFF_ICONS[i % DIFF_ICONS.length];
               return (
-                <li key={it.title} className={`rounded-3xl border border-white/10 bg-white/[0.04] p-7 backdrop-blur transition duration-500 hover:-translate-y-1 hover:border-wine-600/40 ${i === diffs.length - 1 && diffs.length % 2 ? 'sm:col-span-2' : ''}`}>
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-wine-600 to-gold-300 text-ink-900"><Icon size={22} /></span>
+                <li key={it.title} className={`rounded-3xl border border-white/10 bg-white/[0.04] p-7 backdrop-blur transition duration-500 hover:-translate-y-1 hover:border-gold-500/40 ${i === diffs.length - 1 && diffs.length % 2 ? 'sm:col-span-2' : ''}`}>
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-gold-500 to-gold-300 text-ink-900"><Icon size={22} /></span>
                   <h3 className="mt-5 text-lg font-bold !text-white">{it.title}</h3>
                   <p className="mt-2 text-[14.5px] leading-relaxed text-white/60">{it.text}</p>
                 </li>
@@ -359,7 +359,7 @@ export default async function HomePage() {
           </div>
 
           <div className="relative isolate overflow-hidden rounded-2xl bg-gradient-to-br from-wine-800 via-wine-900 to-ink-950 p-7 text-white sm:p-10">
-            <div aria-hidden="true" className="absolute -right-24 -top-24 -z-10 h-72 w-72 rounded-full bg-wine-600/20 blur-3xl" />
+            <div aria-hidden="true" className="absolute -right-24 -top-24 -z-10 h-72 w-72 rounded-full bg-gold-500/20 blur-3xl" />
             <p className="eyebrow eyebrow-light">Drop a query</p>
             <h2 className="mt-4 text-3xl font-extrabold !text-white sm:text-4xl"><Accent text={site.cta?.heading || 'Looking for property in *Gurugram*?'} light /></h2>
             <p className="mt-3 text-white/70">{site.cta?.text || 'Tell us what you need – our consultant will call you back with a shortlist.'}</p>

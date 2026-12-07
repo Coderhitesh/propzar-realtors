@@ -25,6 +25,8 @@ const { slugify } = require('../src/utils/helpers');
 const BATCH = 'market-2026-12';
 const { LOCATION_ORDER } = require('./data/branding');
 const DATA = path.join(__dirname, 'data', 'market-projects.txt');
+const DETAILS = path.join(__dirname, 'data', 'project-details.json');
+const AUTO_MARKER = 'Speak with a Propzar consultant for the latest price list';
 
 /* ------------------------------------------------------------------ locations ------------------------------------------------------------------ */
 const LOCATIONS = [
@@ -179,6 +181,34 @@ function describe(r, t, configs, area, locName) {
   return { short: short.slice(0, 400), html };
 }
 
+/* ------------------------------------------------------------------ details ------------------------------------------------------------------ */
+const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const loadDetails = () => (fs.existsSync(DETAILS) ? JSON.parse(fs.readFileSync(DETAILS, 'utf8')) : {});
+
+/** HTML description from the rewritten summary + highlights */
+function detailHtml(d) {
+  const paras = (d.about || '').split(/\n\n+/).filter(Boolean).map((p) => `<p>${esc(p)}</p>`).join('');
+  return `${paras}<p>Prices, payment plans and inventory change frequently. ${AUTO_MARKER}, floor plans, availability and a site visit.</p>`;
+}
+
+/**
+ * Merge rich details into an existing / new property.
+ * Never overwrites admin edits: arrays only when empty, description only while it is still auto-generated.
+ */
+function detailPatch(d, current = {}) {
+  if (!d) return {};
+  const set = {};
+  const empty = (v) => !v || (Array.isArray(v) && !v.length);
+  if (!current.description || current.description.includes(AUTO_MARKER)) set.description = detailHtml(d);
+  for (const k of ['highlights', 'amenities', 'priceList', 'specifications', 'banks', 'nearby']) {
+    if (d[k]?.length && empty(current[k])) set[k] = d[k];
+  }
+  for (const [k, v] of Object.entries(d.projectDetails || {})) {
+    if (v && !current.projectDetails?.[k]) set[`projectDetails.${k}`] = v;
+  }
+  return set;
+}
+
 /* ------------------------------------------------------------------ run ------------------------------------------------------------------ */
 function dryRun() {
   const rows = readRows();
@@ -191,6 +221,10 @@ function dryRun() {
     if (!p.onRequest && !p.min) throw new Error(`Bad price "${r.price}" for ${r.name}`);
   }
   console.table(tally);
+  const det = loadDetails();
+  const missing = Object.keys(det).filter((n) => !rows.some((r) => r.name === n));
+  if (missing.length) throw new Error(`Details for unknown projects: ${missing.join(', ')}`);
+  console.log(`${Object.keys(det).length} projects have full details`);
   console.log(`${rows.length} rows OK. Sample:`, JSON.stringify({ ...rows[0], price: parsePrice(rows[0].price), units: parseUnits(rows[0].units) }));
 }
 
@@ -222,6 +256,8 @@ async function run() {
   console.log('✔ Locations ready');
 
   const rows = readRows();
+  const details = loadDetails();
+  let enriched = 0;
   const seen = new Set();
   let created = 0;
   let updated = 0;
@@ -259,17 +295,31 @@ async function run() {
       importBatch: BATCH,
     };
 
-    const existing = await Property.findOne({ slug }).select('_id').lean();
+    const d = details[r.name];
+    if (d) enriched += 1;
+    const existing = await Property.findOne({ slug }).select('_id description highlights amenities priceList specifications banks nearby projectDetails').lean();
     if (existing) {
-      await Property.updateOne({ _id: existing._id }, { $set: { ...owned, 'projectDetails.possession': possession || '' } });
+      const patch = { ...owned, ...detailPatch(d, existing) };
+      if (!existing.projectDetails?.possession || possession) patch['projectDetails.possession'] = possession || patch['projectDetails.possession'] || '';
+      await Property.updateOne({ _id: existing._id }, { $set: patch });
       updated += 1;
     } else {
+      const extra = detailPatch(d, {});
+      const pd = { possession: possession || '' };
+      for (const [k, v] of Object.entries(extra)) if (k.startsWith('projectDetails.')) pd[k.split('.')[1]] = v;
+      if (possession) pd.possession = possession;
       await Property.create({
         ...owned,
-        projectDetails: { possession: possession || '' },
+        projectDetails: pd,
         slug,
         shortDescription: short,
-        description: html,
+        description: extra.description || html,
+        highlights: extra.highlights || [],
+        amenities: extra.amenities || [],
+        priceList: extra.priceList || [],
+        specifications: extra.specifications || [],
+        banks: extra.banks || [],
+        nearby: extra.nearby || [],
         published: !draft,
         featured: false,
         sortOrder: 0,
@@ -294,7 +344,7 @@ async function run() {
     console.log(`✔ Marked ${ids.length} projects as featured`);
   }
 
-  console.log(`✔ Projects: ${created} created, ${updated} updated (${rows.length} in data file)${draft ? ' – imported as drafts' : ''}`);
+  console.log(`✔ Projects: ${created} created, ${updated} updated (${rows.length} in data file), ${enriched} with full details${draft ? ' – imported as drafts' : ''}`);
   return mongoose.disconnect();
 }
 

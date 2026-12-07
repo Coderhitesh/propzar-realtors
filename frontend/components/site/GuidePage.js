@@ -99,5 +99,5 @@ export function Table({ head, rows, caption }) {
   );
 }
 export function Note({ children }) {
-  return <p className="mt-6 rounded-2xl border-l-4 border-wine-600 bg-gold-100/60 p-5 text-[14.5px] leading-relaxed text-ink-700">{children}</p>;
+  return <p className="mt-6 rounded-2xl border-l-4 border-gold-500 bg-gold-100/60 p-5 text-[14.5px] leading-relaxed text-ink-700">{children}</p>;
 }

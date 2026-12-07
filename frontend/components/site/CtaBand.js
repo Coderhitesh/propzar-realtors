@@ -13,7 +13,7 @@ export default function CtaBand({ site, heading, text }) {
         <div className="absolute inset-0 -z-10">
           {bg?.url && <SafeImage src={mediaUrl(bg.url)} alt="" fill sizes="(min-width:1320px) 1320px, 100vw" className="object-cover opacity-35" />}
           <div className="absolute inset-0 bg-gradient-to-r from-wine-950 via-wine-900/90 to-wine-800/40" />
-          <div className="absolute -right-20 -top-24 h-80 w-80 rounded-full bg-wine-600/25 blur-3xl" />
+          <div className="absolute -right-20 -top-24 h-80 w-80 rounded-full bg-gold-500/25 blur-3xl" />
         </div>
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7">

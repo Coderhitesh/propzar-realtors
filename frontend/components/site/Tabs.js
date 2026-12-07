@@ -25,7 +25,7 @@ export default function Tabs({ tabs = [], light = false, align = 'left', classNa
               className={cx(
                 'shrink-0 whitespace-nowrap rounded-full px-5 py-2.5 text-[13.5px] font-bold transition',
                 on
-                  ? light ? 'bg-wine-600 text-ink-900' : 'bg-wine-700 text-white shadow-[0_8px_24px_-10px_rgba(125,20,48,0.8)]'
+                  ? light ? 'bg-gold-500 text-ink-900' : 'bg-wine-700 text-white shadow-[0_8px_24px_-10px_rgba(125,20,48,0.8)]'
                   : light ? 'bg-white/10 text-white/75 hover:bg-white/15' : 'bg-white text-ink-700 ring-1 ring-line hover:text-wine-700'
               )}
             >

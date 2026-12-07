@@ -31,7 +31,7 @@ export default async function DirectorMessagePage() {
           </div>
         </div>
         <div className="lg:col-span-8">
-          <Quote size={44} className="text-wine-600" />
+          <Quote size={44} className="text-gold-500" />
           {d.message ? (
             <RichText html={d.message} className="mt-6" />
           ) : (

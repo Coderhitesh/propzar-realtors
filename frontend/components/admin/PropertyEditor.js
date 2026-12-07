@@ -9,7 +9,7 @@ import { useForm, useSaver, useUnsavedWarning } from '@/hooks/useAdmin';
 import { Button, Card, Field, Input, Select, Textarea, Toggle, Tabs, Spinner, PageHeader } from './ui';
 import { GalleryField } from './MediaPicker';
 import RichTextEditor from './RichTextEditor';
-import { TagInput, Repeater, SeoFields } from './fields';
+import { TagInput, Repeater, SeoFields, StringList } from './fields';
 import { STATUS_LABELS } from '@/lib/config';
 import { formatINR, priceLabel } from '@/lib/format';
 
@@ -38,6 +38,9 @@ const EMPTY = {
   area: { min: '', max: '', unit: 'sq.ft.' },
   specifications: [],
   amenities: [],
+  highlights: [],
+  priceList: [],
+  banks: [],
   images: [],
   floorPlans: [],
   brochureUrl: '',
@@ -73,6 +76,8 @@ const strip = (v) => {
   out.floorPlans = (out.floorPlans || []).filter((f) => f.url);
   out.specifications = (out.specifications || []).filter((s) => s.label && s.value);
   out.nearby = (out.nearby || []).filter((n) => n.name);
+  out.priceList = (out.priceList || []).filter((r) => r.type);
+  out.highlights = (out.highlights || []).filter(Boolean);
   return out;
 };
 
@@ -275,6 +280,25 @@ export default function PropertyEditor({ id }) {
 
           {tab === 'details' && (
             <>
+              <Card title="Project highlights" description="Short selling points shown as a list on the property page.">
+                <StringList value={v.highlights} onChange={(x) => set('highlights', x)} placeholder="e.g. 80% open green area" addLabel="Add highlight" />
+              </Card>
+              <Card title="Price & floor plan" description="Rows of the price table. Leave price empty to show “On Request”.">
+                <Repeater
+                  value={v.priceList}
+                  onChange={(x) => set('priceList', x)}
+                  addLabel="Add unit type"
+                  empty={{ type: '', size: '', price: '' }}
+                  fields={[
+                    { key: 'type', label: 'Unit type (e.g. 3 BHK + Study)', span: 'third' },
+                    { key: 'size', label: 'Size (e.g. 2,250 sq.ft.)', span: 'third' },
+                    { key: 'price', label: 'Price (e.g. ₹2.45 Cr*)', span: 'third' },
+                  ]}
+                />
+              </Card>
+              <Card title="Loans approved by">
+                <TagInput value={v.banks} onChange={(x) => set('banks', x)} suggestions={['SBI', 'HDFC Bank', 'ICICI Bank', 'Axis Bank', 'Punjab National Bank', 'Bank of Baroda', 'Kotak Mahindra Bank', 'IDBI', 'LIC Housing Finance', 'Yes Bank']} placeholder="Add bank" />
+              </Card>
               <Card title="Amenities">
                 <TagInput value={v.amenities} onChange={(x) => set('amenities', x)} suggestions={AMENITIES} placeholder="Add amenity" />
               </Card>
@@ -284,6 +308,7 @@ export default function PropertyEditor({ id }) {
                   <Field label="Total land area"><Input {...bind('projectDetails.totalLandArea')} placeholder="e.g. 10 acres" /></Field>
                   <Field label="Towers"><Input {...bind('projectDetails.towers')} /></Field>
                   <Field label="Units"><Input {...bind('projectDetails.units')} /></Field>
+                  <Field label="Floors"><Input {...bind('projectDetails.floors')} placeholder="e.g. G+32" /></Field>
                   <Field label="Launch"><Input {...bind('projectDetails.launchDate')} placeholder="e.g. March 2025" /></Field>
                   <Field label="Possession"><Input {...bind('projectDetails.possession')} placeholder="e.g. Dec 2028" /></Field>
                 </div>

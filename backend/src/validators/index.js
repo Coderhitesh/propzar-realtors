@@ -76,12 +76,15 @@ const property = z.object({
   area: z.object({ min: num, max: num, unit: os(20) }).optional(),
   specifications: z.array(z.object({ label: s(60), value: s(200) })).max(40).optional(),
   amenities: z.array(s(80)).max(80).optional(),
+  highlights: z.array(s(200)).max(20).optional(),
+  priceList: z.array(z.object({ type: s(80), size: os(80), price: os(80) })).max(40).optional(),
+  banks: z.array(s(80)).max(30).optional(),
   images,
   floorPlans: z.array(z.object({ title: os(120), url: s(1000), alt: os(200) })).max(30).optional(),
   brochureUrl: url,
   videoUrl: url,
   projectDetails: z
-    .object({ reraNumber: os(80), totalLandArea: os(80), towers: os(80), units: os(80), launchDate: os(80), possession: os(80) })
+    .object({ reraNumber: os(80), totalLandArea: os(80), towers: os(80), units: os(80), floors: os(80), launchDate: os(80), possession: os(80) })
     .optional(),
   locationInfo: z.string().max(20000).optional(),
   nearby: z.array(z.object({ name: s(120), distance: os(40) })).max(30).optional(),

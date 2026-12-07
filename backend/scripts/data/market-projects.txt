@@ -52,7 +52,7 @@ L|Breez Flora Avenue 33|Breez Builder|Sector 33|Sohna|2 BHK=1032;3 BHK=1332;3 BH
 L|Vipul World|Vipul Group|Sector 48|Gurugram||3Cr|RTM
 L|Central Park Cerise Suites|Central Park|Sector 32 & 33|Sohna|2 BHK + Study=1210;2 BHK + Study=1255|1.21Cr-1.25Cr|RTM
 L|Bestech Altura|Bestech Group|Sector 79|Gurugram|3 BHK=2015;3 BHK=2050;3 BHK + Study=2150|2.52Cr-3.61Cr|UC:
-L|Suncity Vatsal Valley|Suncity Projects|Sector 2|Sohna|2 BHK=1030;2 BHK=1130;3 BHK=1430|OR|
+L|Suncity Vatsal Valley|Suncity Projects|Gwal Pahari|Gurugram|2 BHK=1030;2 BHK=1130;3 BHK=1430|OR|
 L|Imperia Esfera|Imperia Structures|Sector 37C|Gurugram|2 BHK + Study=1578;3 BHK + Study=1815;3 BHK + Study + SR=2035|1.26Cr-2.08Cr|RTM
 L|Smart World Gems|Smart World Developers|Sector 89|Gurugram|2 BHK + Study=1100;3 BHK=1600|1.33Cr-1.71Cr|
 L|Whiteland Blissville|Whiteland Corporation|Sector 76|Gurugram|3 BHK=1309;3 BHK=1563;4 BHK + Study=1600|2.04Cr-2.6Cr|

@@ -39,6 +39,9 @@ const propertySchema = new Schema(
     },
     specifications: [{ label: { type: String, trim: true }, value: { type: String, trim: true }, _id: false }],
     amenities: [{ type: String, trim: true }],
+    highlights: [{ type: String, trim: true }],
+    priceList: [{ type: { type: String, trim: true }, size: { type: String, trim: true }, price: { type: String, trim: true }, _id: false }],
+    banks: [{ type: String, trim: true }], // 'Loans approved by'
 
     images: [imageSchema],
     floorPlans: [{ title: String, url: String, alt: String, _id: false }],
@@ -50,6 +53,7 @@ const propertySchema = new Schema(
       totalLandArea: { type: String, trim: true },
       towers: { type: String, trim: true },
       units: { type: String, trim: true },
+      floors: { type: String, trim: true },
       launchDate: { type: String, trim: true },
       possession: { type: String, trim: true },
     },

@@ -22,7 +22,7 @@ function Badges({ p }) {
         <span className={cx('rounded-full px-3 py-1 text-[11px] font-bold shadow-sm', STATUS_COLOR[p.status] || 'bg-white text-ink-900')}>{STATUS_LABELS[p.status]}</span>
       )}
       {p.isLuxury && (
-        <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-wine-600 to-gold-300 px-3 py-1 text-[11px] font-bold text-ink-900 shadow-sm">
+        <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-gold-500 to-gold-300 px-3 py-1 text-[11px] font-bold text-ink-900 shadow-sm">
           <Sparkles size={11} /> Luxury
         </span>
       )}

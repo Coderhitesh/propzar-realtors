@@ -47,7 +47,7 @@ export default function LandingTemplate({
           <ul className="grid gap-4 sm:grid-cols-3">
             {highlights.map((h, i) => (
               <li key={i} className="card flex items-start gap-4 p-6">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-wine-600 to-gold-300 font-display font-extrabold text-ink-900">{i + 1}</span>
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-gold-500 to-gold-300 font-display font-extrabold text-ink-900">{i + 1}</span>
                 <span>
                   <span className="block text-[1.05rem] font-bold text-ink-900">{h.title || h}</span>
                   {h.text && <span className="mt-1 block text-[14px] text-ink-500">{h.text}</span>}

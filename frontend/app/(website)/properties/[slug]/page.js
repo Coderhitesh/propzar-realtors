@@ -1,7 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { MapPin, Check, Download, Phone, ArrowRight, Building2, CalendarClock, Layers } from 'lucide-react';
+import { MapPin, Check, Download, Phone, ArrowRight, Building2, CalendarClock, Layers, Sparkles, Landmark } from 'lucide-react';
+import { EnquireButton } from '@/components/site/EnquiryProvider';
 import { getSettings, getProperty, getSimilarProperties } from '@/lib/api';
 import { buildMetadata } from '@/lib/seo';
 import { propertySchema } from '@/lib/schema';
@@ -61,9 +62,21 @@ export default async function PropertyPage({ params }) {
     { label: 'Land area', value: p.projectDetails?.totalLandArea },
     { label: 'Towers', value: p.projectDetails?.towers },
     { label: 'Units', value: p.projectDetails?.units },
+    { label: 'Floors', value: p.projectDetails?.floors },
     { label: 'Launch', value: p.projectDetails?.launchDate },
     { label: 'Possession', value: p.projectDetails?.possession },
   ].filter((f) => f.value);
+
+  const tabs = [
+    (p.shortDescription || p.description) && ['overview', 'Overview'],
+    p.highlights?.length && ['highlights', 'Highlights'],
+    p.priceList?.length && ['price', 'Price & Floor Plan'],
+    p.amenities?.length && ['amenities', 'Amenities'],
+    p.specifications?.length && ['specifications', 'Specifications'],
+    p.banks?.length && ['loans', 'Loans Approved By'],
+    (p.locationInfo || p.nearby?.length || p.mapEmbedUrl) && ['location', 'Location'],
+    p.segment === 'residential' && ['emi', 'EMI Calculator'],
+  ].filter(Boolean);
 
   return (
     <>
@@ -110,6 +123,18 @@ export default async function PropertyPage({ params }) {
         </div>
       </div>
 
+      {tabs.length > 2 && (
+        <nav aria-label="Property sections" className="sticky top-[72px] z-30 border-b border-line bg-white/95 backdrop-blur lg:top-[78px]">
+          <ul className="container-x no-scrollbar flex gap-1 overflow-x-auto py-2">
+            {tabs.map(([id, label]) => (
+              <li key={id}>
+                <a href={`#${id}`} className="block whitespace-nowrap rounded-full px-4 py-2 text-[13.5px] font-semibold text-ink-600 transition hover:bg-wine-50 hover:text-wine-700">{label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+
       <div className="container-x grid gap-14 py-14 lg:grid-cols-12 lg:py-20">
         <div className="space-y-16 lg:col-span-8">
           {/* Key facts */}
@@ -125,15 +150,61 @@ export default async function PropertyPage({ params }) {
           )}
 
           {(p.shortDescription || p.description) && (
-            <section aria-labelledby="overview-h">
+            <section id="overview" aria-labelledby="overview-h" className="scroll-mt-32">
               <h2 id="overview-h" className="font-display text-3xl font-bold text-ink-900">Overview</h2>
               {p.shortDescription && <p className="lede mt-5">{p.shortDescription}</p>}
               <RichText html={p.description} className="mt-6" />
             </section>
           )}
 
+          {p.highlights?.length > 0 && (
+            <section id="highlights" aria-labelledby="hl-h" className="scroll-mt-32">
+              <h2 id="hl-h" className="font-display text-3xl font-bold text-ink-900">Project highlights</h2>
+              <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+                {p.highlights.map((h, i) => (
+                  <li key={i} className="flex gap-3 rounded-2xl bg-pearl p-4 text-[15px] leading-relaxed text-ink-700">
+                    <Sparkles size={17} className="mt-0.5 shrink-0 text-gold-600" /> {h}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {p.priceList?.length > 0 && (
+            <section id="price" aria-labelledby="price-h" className="scroll-mt-32">
+              <h2 id="price-h" className="font-display text-3xl font-bold text-ink-900">Price &amp; floor plan</h2>
+              <div className="mt-6 overflow-x-auto rounded-2xl border border-line">
+                <table className="w-full min-w-[520px] text-left text-[15px]">
+                  <thead className="bg-wine-900 text-[12px] uppercase tracking-[0.1em] text-white/80">
+                    <tr>
+                      <th className="px-5 py-3.5 font-bold">Unit type</th>
+                      <th className="px-5 py-3.5 font-bold">Size</th>
+                      <th className="px-5 py-3.5 font-bold">Price</th>
+                      <th className="px-5 py-3.5" />
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-line bg-white">
+                    {p.priceList.map((r, i) => (
+                      <tr key={i}>
+                        <td className="px-5 py-4 font-semibold text-ink-900">{r.type}</td>
+                        <td className="px-5 py-4 text-ink-600">{r.size || '—'}</td>
+                        <td className="px-5 py-4 font-bold text-wine-700">{r.price || 'On Request'}</td>
+                        <td className="px-5 py-4 text-right">
+                          <EnquireButton source={`price-list:${p.slug}`} property={{ _id: p._id, title: `${p.title} – ${r.type}` }} className="btn-outline !px-4 !py-2 !text-[12.5px]">
+                            Get price sheet
+                          </EnquireButton>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-3 text-xs text-ink-500">Prices are indicative and exclude stamp duty, registration and other charges. Ask us for the latest cost sheet.</p>
+            </section>
+          )}
+
           {p.specifications?.length > 0 && (
-            <section aria-labelledby="spec-h">
+            <section id="specifications" aria-labelledby="spec-h" className="scroll-mt-32">
               <h2 id="spec-h" className="font-display text-3xl font-bold text-ink-900">Specifications</h2>
               <dl className="mt-6 divide-y divide-line border-y border-line">
                 {p.specifications.map((s, i) => (
@@ -147,7 +218,7 @@ export default async function PropertyPage({ params }) {
           )}
 
           {p.amenities?.length > 0 && (
-            <section aria-labelledby="amen-h">
+            <section id="amenities" aria-labelledby="amen-h" className="scroll-mt-32">
               <h2 id="amen-h" className="font-display text-3xl font-bold text-ink-900">Amenities</h2>
               <ul className="mt-6 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
                 {p.amenities.map((a) => (
@@ -156,6 +227,20 @@ export default async function PropertyPage({ params }) {
                   </li>
                 ))}
               </ul>
+            </section>
+          )}
+
+          {p.banks?.length > 0 && (
+            <section id="loans" aria-labelledby="bank-h" className="scroll-mt-32">
+              <h2 id="bank-h" className="font-display text-3xl font-bold text-ink-900">Loans approved by</h2>
+              <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+                {p.banks.map((b) => (
+                  <li key={b} className="flex items-center gap-3 rounded-2xl border border-line bg-white px-4 py-3.5 text-[14.5px] font-semibold text-ink-800">
+                    <Landmark size={17} className="shrink-0 text-wine-700" /> {b}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 text-xs text-ink-500">Need help with your home loan? <Link href="/home-loan" className="font-semibold text-wine-700">Check eligibility →</Link></p>
             </section>
           )}
 
@@ -193,7 +278,7 @@ export default async function PropertyPage({ params }) {
           )}
 
           {(p.locationInfo || p.nearby?.length > 0 || p.mapEmbedUrl) && (
-            <section aria-labelledby="loc-h">
+            <section id="location" aria-labelledby="loc-h" className="scroll-mt-32">
               <h2 id="loc-h" className="font-display text-3xl font-bold text-ink-900">Location</h2>
               <RichText html={p.locationInfo} className="mt-5" />
               {p.nearby?.length > 0 && (
@@ -214,7 +299,7 @@ export default async function PropertyPage({ params }) {
             </section>
           )}
           {p.segment === 'residential' && (
-            <section aria-labelledby="emi-h">
+            <section id="emi" aria-labelledby="emi-h" className="scroll-mt-32">
               <h2 id="emi-h" className="font-display text-3xl font-bold text-ink-900">EMI calculator</h2>
               <p className="mt-2 text-ink-600">Estimate the monthly instalment for this property.</p>
               <div className="mt-6"><EmiCalculator defaultAmount={Math.round(((p.price?.min || 10000000) * 0.8) / 100000) * 100000} compact /></div>

@@ -82,7 +82,7 @@ export default function HeroSlider({ slides = [], autoplaySeconds = 6, secondary
         <div key={i} className="max-w-3xl" aria-live="polite">
           {s.eyebrow && (
             <p className="eyebrow eyebrow-light animate-fade-up">
-              <span className="h-1.5 w-1.5 rounded-full bg-wine-600" />
+              <span className="h-1.5 w-1.5 rounded-full bg-gold-500" />
               {s.eyebrow}
             </p>
           )}
